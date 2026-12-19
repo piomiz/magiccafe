@@ -50,3 +50,9 @@ Przycisk „Udostępnij” na każdej kasecie (i „Udostępnij ten napój” w 
 rysowaną na canvasie (`makeCard`), linkiem `…/magiccafe/#kaseta=<id kasety>`, WhatsAppem i pobraniem PNG.
 Link otwiera aplikację od razu na tej kasecie (`window.__magic.link` łapany na starcie + `hashchange`). Własne przepisy nie mają linku – idzie obrazek i tekst.
 Mocktaile mają własne ilustracje (`look` w przepisie → `mockArt`): warstwy koloru, lód, mięta, dekoracja.
+
+## Ilustracje napojów
+Każda kaseta ma rysunek z jednego silnika `window.__magic.art(look)` (początek pierwszego skryptu): naczynie (`v`: tall, low, shake, juice, shot, jar, bottle, jug, cup, dripper, chemex, kalita, aero, press, bowl),
+kolory płynu od dołu (`c`), dodatki (`ice`, `foam`, `mint`, `bub`, `scoby`, `steam`, `cloth`, `tap`, `g` – dekoracja na rancie) i do dwóch składników obok (`f`, np. `strawberry`, `bean`, `ginger`).
+Bar (shaki, soki, shoty, własne przepisy) dobiera `look` sam z nazwy i składników (`window.__magic.guess`, słownik `KW`); mocktaile i zakwasy mają opis ręczny (`look`, `ZL`),
+kombucha, kawa i matcha – w tabeli `LOOKS` w module półek. Te same rysunki idą na okładki, miniatury i plakaty w barze oraz na kartę do udostępniania.

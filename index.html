@@ -454,6 +454,10 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
 .mk-thumb{display:block;width:58px;height:58px;border-radius:14px;background:linear-gradient(165deg,#FFB03B,#FF5E8A 55%,#0B7C93);border:2px solid var(--ink);overflow:hidden}
 .mk-thumb svg{width:100%;height:100%;display:block}
 .mk-poster{position:relative;overflow:hidden;min-height:200px;border-radius:var(--r-lg,18px);border:2px solid var(--ink);background:linear-gradient(#FF9F3B 0 30%,#FF5E8A 30% 58%,#0B7C93 58% 100%);display:flex;align-items:flex-end;color:#fff;--ct:#fff}
+.mk-thumb.mk-shaki{background:linear-gradient(165deg,#FFE96B,#FF8FB3 50%,#12A7A1)}.mk-poster.mk-shaki{background:linear-gradient(#FFE96B 0 30%,#FF8FB3 30% 58%,#12A7A1 58% 100%)}
+.mk-thumb.mk-soki{background:linear-gradient(165deg,#F7A531,#F26A1B 50%,#1E7A4E)}.mk-poster.mk-soki{background:linear-gradient(#F7A531 0 30%,#F26A1B 30% 58%,#1E7A4E 58% 100%)}
+.mk-thumb.mk-shoty{background:linear-gradient(165deg,#FFC400,#FF2E63 50%,#15153A)}.mk-poster.mk-shoty{background:linear-gradient(#FFC400 0 30%,#FF2E63 30% 58%,#15153A 58% 100%)}
+.mk-thumb.mk-zakwasy{background:linear-gradient(165deg,#E8D8A8,#C2567A 50%,#5A1A31)}.mk-poster.mk-zakwasy{background:linear-gradient(#E8D8A8 0 30%,#C2567A 30% 58%,#5A1A31 58% 100%)}
 .recipe .body>.mk-poster{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:0}
 .mk-poster .mk-sun{position:absolute;right:calc(21% - 70px);top:14%;width:140px;height:140px;border-radius:50%;background:#FFE9A0;opacity:.9}
 .mk-poster .mk-art{position:absolute;right:4%;top:6%;bottom:2%;width:34%;max-width:210px;display:block}
@@ -1355,6 +1359,113 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
 <dialog class="prof-dlg" id="prof-dlg" aria-labelledby="prof-title"><div class="prof-box" id="prof-box"></div></dialog>
 <script>
 window.__magic={};
+/* ---------- ilustracje napojów: naczynie, warstwy koloru, dekoracje i składniki obok ---------- */
+(function(){
+var N=0,O='stroke="#1B1B3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"';
+function wheel(f,s){return '<circle r="10" fill="'+f+'" stroke="'+s+'" stroke-width="2.4"/><path d="M0-7v14M-7 0h14M-5-5l10 10M5-5l-10 10" stroke="'+s+'" stroke-width="1.2" opacity=".8" fill="none"/>'}
+var F={
+ strawberry:'<path d="M0 11C-10 5-11-3-7-7C-3-9 3-9 7-7C11-3 10 5 0 11z" fill="#E8274B" '+O+'/><path d="M-7-7L-3-4L0-8L3-4L7-7L4-11H-4z" fill="#2FA455" '+O+'/><g fill="#FFE08A"><circle cx="-3.5" cy="-1" r=".9"/><circle cx="3" cy="0" r=".9"/><circle cx="0" cy="4.5" r=".9"/><circle cx="-4" cy="3.5" r=".8"/></g>',
+ banana:'<path d="M-11-5C-8 6 3 10 11 3C12 2 11 0 9.5 1C3 4-4 2-8-6C-9-7.5-11-7-11-5z" fill="#FFD93B" '+O+'/><path d="M9.5 1l2.2-1.8" stroke="#7A5A2B" stroke-width="2" stroke-linecap="round"/>',
+ mango:'<ellipse rx="10" ry="8" transform="rotate(-25)" fill="#FFA62B" '+O+'/><path d="M-7 3C-3 8 5 7 8 1C4 5-2 6-7 3z" fill="#F0523B" opacity=".8"/><path d="M5-8c4-3 7-2 8 0c-3 2-6 2-8 0z" fill="#2FA455" '+O+'/>',
+ berry:'<g fill="#3F51C9" '+O+'><circle cx="-5" cy="2" r="6"/><circle cx="5" cy="3" r="6"/><circle cx="0" cy="-5" r="6"/></g><g fill="#1B1B3A"><circle cx="-5" cy="1" r="1.3"/><circle cx="5" cy="2" r="1.3"/><circle cx="0" cy="-6" r="1.3"/></g>',
+ cherry:'<path d="M-5 3C-4-5 0-9 6-10M5 4C5-3 5-7 6-10" stroke="#2F7A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-5" cy="5" r="6" fill="#C2123F" '+O+'/><circle cx="5.5" cy="6" r="6" fill="#E0244F" '+O+'/>',
+ rasp:'<g fill="#E0457B" '+O+'><circle cx="-4" cy="-3" r="4"/><circle cx="4" cy="-3" r="4"/><circle cx="0" cy="-5" r="4"/><circle cx="-5" cy="3" r="4"/><circle cx="5" cy="3" r="4"/><circle cx="0" cy="1" r="4"/><circle cx="0" cy="7" r="4"/></g><path d="M-4-8L0-10L4-8L0-6z" fill="#2FA455"/>',
+ apple:'<path d="M0-5C-4-9-11-7-11 0C-11 6-6 11 0 9C6 11 11 6 11 0C11-7 4-9 0-5z" fill="#E23B3B" '+O+'/><path d="M0-5c0-3 1-5 3-6" stroke="#7A5A2B" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M2-8c3-3 6-2 7 0c-3 2-5 2-7 0z" fill="#2FA455"/>',
+ pear:'<path d="M0-10C-3-10-4-6-5-3C-9 0-10 5-7 8C-4 11 4 11 7 8C10 5 9 0 5-3C4-6 3-10 0-10z" fill="#C9DC5A" '+O+'/><path d="M0-10l2-3" stroke="#7A5A2B" stroke-width="1.6" stroke-linecap="round"/>',
+ orange:wheel('#FFB347','#F07E00'),lemon:wheel('#FFF09A','#E0B800'),lime:wheel('#DDF39A','#5FA728'),
+ pineapple:'<path d="M0-4l-5-7l4 3l1-5l1 5l4-3z" fill="#2FA455" '+O+'/><ellipse cy="4" rx="7.5" ry="8.5" fill="#FFC93C" '+O+'/><path d="M-6 0l11 9M-7 5l8 7M-1-4l8 7M6 0l-11 9M7 5l-8 7M1-4l-8 7" stroke="#C98A00" stroke-width=".8" fill="none"/>',
+ kiwi:'<circle r="10" fill="#9CCF4F" stroke="#7A5A2B" stroke-width="2.2"/><circle r="3.2" fill="#F4F7D8"/><g fill="#1B1B3A"><circle cx="0" cy="-5.5" r=".8"/><circle cx="4.8" cy="-2.8" r=".8"/><circle cx="4.8" cy="2.8" r=".8"/><circle cx="0" cy="5.5" r=".8"/><circle cx="-4.8" cy="2.8" r=".8"/><circle cx="-4.8" cy="-2.8" r=".8"/></g>',
+ avocado:'<path d="M0-11C-4-11-5-6-7-2C-10 4-7 11 0 11C7 11 10 4 7-2C5-6 4-11 0-11z" fill="#3F7A2B" '+O+'/><path d="M0-8C-3-8-3.5-4-5-1C-7 4-5 8.5 0 8.500C5 8.5 7 4 5-1C3.5-4 3-8 0-8z" fill="#D5E88A"/><circle cy="3" r="3.6" fill="#8A5A2B" '+O+'/>',
+ coconut:'<path d="M-10-2a10 10 0 0 0 20 0z" fill="#7A4A2B" '+O+'/><ellipse cy="-2" rx="10" ry="3.6" fill="#FFFDF0" '+O+'/><ellipse cy="-2" rx="6.5" ry="1.8" fill="#E9E2C8"/>',
+ melon:'<path d="M-11-4A11.5 11.5 0 0 0 11-4z" fill="#2F9E4F" '+O+'/><path d="M-9-4A9.3 9.3 0 0 0 9-4z" fill="#FF4F6D"/><g fill="#1B1B3A"><ellipse cx="-4" cy="-1" rx=".8" ry="1.3"/><ellipse cx="0" cy="1.5" rx=".8" ry="1.3"/><ellipse cx="4" cy="-1" rx=".8" ry="1.3"/></g>',
+ carrot:'<path d="M-2-6l-3-5M0-6v-6M2-6l3-5" stroke="#2FA455" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-5-6h10L1 11h-2z" fill="#FF8A1F" '+O+'/><path d="M-2-1h3M-1 4h3" stroke="#C95F00" stroke-width=".9" fill="none"/>',
+ beet:'<path d="M-2-6c-3-3-3-6-1-6M0-6v-6M2-6c3-3 3-6 1-6" stroke="#2FA455" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M0-6C-8-6-10 0-8 4C-6 8-2 8 0 12C2 8 6 8 8 4C10 0 8-6 0-6z" fill="#9C1B4F" '+O+'/>',
+ ginger:'<path d="M-10 2C-11-3-6-5-4-2C-4-7 2-8 3-3C6-7 11-4 9 1C12 3 10 8 6 7C4 10-2 10-3 6C-7 8-10 6-10 2z" fill="#E6C48E" '+O+'/><path d="M-5 1l3 2M2-1l2 3M5 3l2 1" stroke="#B08A4F" stroke-width=".9" fill="none"/>',
+ turmeric:'<path d="M-10 3C-11-2-6-4-3-1C-2-7 5-7 5-2C9-4 12 1 9 4C6 8-1 8-4 6C-7 8-10 6-10 3z" fill="#F29A1F" '+O+'/><path d="M-5 1l3 2M3-1l1 3" stroke="#B86A00" stroke-width=".9" fill="none"/>',
+ leaf:'<path d="M-9 8C-10-3-3-10 9-9C10 2 3 9-9 8z" fill="#2FA455" '+O+'/><path d="M-8 7L6-6M-3 2v-6M0-1h6" stroke="#17703A" stroke-width="1" fill="none"/>',
+ mint:'<g fill="#3DB866" '+O+'><ellipse cx="-5" cy="2" rx="6.5" ry="3.6" transform="rotate(-35 -5 2)"/><ellipse cx="5" cy="2" rx="6.5" ry="3.6" transform="rotate(35 5 2)"/><ellipse cx="0" cy="-4" rx="6.5" ry="3.6" transform="rotate(90 0 -4)"/></g>',
+ cucumber:'<circle r="10" fill="#E4F5CC" stroke="#3F8F2B" stroke-width="2.6"/><g fill="#B5D98A"><ellipse cx="0" cy="-4" rx="1" ry="2"/><ellipse cx="3.5" cy="2" rx="1" ry="2" transform="rotate(120 3.5 2)"/><ellipse cx="-3.5" cy="2" rx="1" ry="2" transform="rotate(-120 -3.5 2)"/></g>',
+ celery:'<path d="M-4 11C-6 2-5-4-2-8M0 11C0 2 0-4 0-9M4 11C6 2 5-4 2-8" stroke="#8CC152" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-2-8c-4-1-5-4-3-5c3 0 4 2 3 5zM2-8c4-1 5-4 3-5c-3 0-4 2-3 5z" fill="#2FA455"/>',
+ bean:'<g transform="rotate(-30)"><ellipse rx="7" ry="10" fill="#6B3F1D" '+O+'/><path d="M0-9C-3-3 3 3 0 9" stroke="#2E1A0E" stroke-width="1.4" fill="none"/></g>',
+ cocoa:'<rect x="-9" y="-9" width="18" height="18" rx="2" fill="#6B3F1D" '+O+'/><path d="M-3-9v18M3-9v18M-9-3h18M-9 3h18" stroke="#3A2010" stroke-width="1" fill="none"/>',
+ nut:'<path d="M0-11C6-7 8 3 0 11C-8 3-6-7 0-11z" fill="#C98F52" '+O+'/><path d="M0-7C2-3 2 3 0 7" stroke="#8A5A2B" stroke-width=".9" fill="none"/>',
+ oat:'<g fill="#EAD7B0" '+O+'><ellipse cx="-5" cy="3" rx="3.2" ry="6" transform="rotate(-25 -5 3)"/><ellipse cx="5" cy="3" rx="3.2" ry="6" transform="rotate(25 5 3)"/><ellipse cx="0" cy="-3" rx="3.2" ry="6"/></g>',
+ honey:'<path d="M0-11C5-3 8 1 8 4.500A8 8 0 0 1-8 4.500C-8 1-5-3 0-11z" fill="#F2A91E" '+O+'/><path d="M-4 5a4 4 0 0 0 3 3.5" stroke="#FFE08A" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+ chili:'<path d="M-9 8C-2 9 6 4 8-6C4-3-2 3-9 5z" fill="#E0242B" '+O+'/><path d="M8-6c1-2 1-4 0-5" stroke="#2FA455" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+ garlic:'<path d="M0-11C1-6 9-3 8 4C7 9 3 10 0 10C-3 10-7 9-8 4C-9-3-1-6 0-11z" fill="#FFFDF0" '+O+'/><path d="M0-6C-3 0-3 6 0 10M0-6C3 0 3 6 0 10" stroke="#C9BFA0" stroke-width=".9" fill="none"/>',
+ cabbage:'<circle r="10" fill="#CFE6A0" '+O+'/><path d="M0 10C-2 3-6-1-9-3M0 10C2 3 6-1 9-3M0 10V-9" stroke="#8FBF5A" stroke-width="1" fill="none"/>',
+ hibiscus:'<g fill="#E0457B" '+O+'><ellipse cy="-6" rx="4.5" ry="6"/><ellipse cy="-6" rx="4.5" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="4.5" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="4.5" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="4.5" ry="6" transform="rotate(288)"/></g><circle r="2.6" fill="#FFC400"/>',
+ tea:'<g fill="#3F7D1F" '+O+'><path d="M-10 6C-9-3-3-7 2-6C2 2-3 7-10 6z"/><path d="M0 8C1 0 6-4 11-3C10 5 6 9 0 8z"/></g>',
+ cinnamon:'<g transform="rotate(-35)"><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#A8672E" '+O+'/><path d="M-8 0h16" stroke="#6B3F1D" stroke-width="1" fill="none"/></g>',
+ passion:'<path d="M-10-3a10 10 0 0 0 20 0z" fill="#5A2A6B" '+O+'/><ellipse cy="-3" rx="10" ry="4" fill="#F7C331" '+O+'/><g fill="#1B1B3A"><circle cx="-4" cy="-3" r=".9"/><circle cx="0" cy="-2" r=".9"/><circle cx="4" cy="-3" r=".9"/><circle cx="-2" cy="-4.5" r=".8"/><circle cx="2" cy="-4.5" r=".8"/></g>',
+ date:'<ellipse rx="6" ry="10" transform="rotate(30)" fill="#6B3418" '+O+'/><path d="M-2-5C0-2 1 2 3 5" stroke="#A8672E" stroke-width="1" fill="none"/>'};
+var V={
+ tall:{b:'<path class="dk" d="M29 18h42l-6 74H35z"/>',l:'M32 31h36l-4.8 58H36.800z',T:31,hw:18,rim:[70,20],straw:'M66 3L57 47',p:[[18,81,1.150],[82,81,1.150]]},
+ low:{b:'<path class="dk" d="M24 38h52l-5 54H29z"/>',l:'M27 49h46l-3.8 40H30.800z',T:49,hw:23,rim:[73,40],p:[[14,24,1.1],[86,82,1]]},
+ shake:{b:'<path class="dk" d="M26 24h48l-6 68H32z"/>',l:'M29 37h42l-4.7 52H33.700z',T:37,hw:21,rim:[72,26],straw:'M65 5L56 52',p:[[15,81,1.150],[85,81,1.150]]},
+ juice:{b:'<path class="dk" d="M27 26h46l-5 66H32z"/>',l:'M30 38h40l-4.1 51H34.100z',T:38,hw:20,rim:[72,28],p:[[15,81,1.150],[85,81,1.150]]},
+ shot:{b:'<path class="dk" d="M33 36h34l-4.5 56h-25z"/>',l:'M36 52h28l-3 37H39z',T:52,hw:14,rim:[66,38],p:[[18,78,1.250],[82,78,1.250]]},
+ jar:{b:'<rect class="dk" x="27" y="22" width="46" height="70" rx="9"/>',l:'M30 42h40v41a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z',T:42,hw:20,p:[[12,82,1],[88,82,1]]},
+ bottle:{b:'<path class="dk" d="M43 10h14v18c8 6 12 12 12 22v38a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5V50c0-10 4-16 12-22z"/><rect x="41" y="4" width="18" height="8" rx="2" fill="#FFC400" stroke="#1B1B3A" stroke-width="1.1"/>',l:'M34 52h32v36a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2z',T:52,hw:16,p:[[16,80,1.150],[84,80,1.150]]},
+ jug:{b:'<path class="dk-line" d="M72 40h8a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-8"/><path class="dk" d="M26 16h44l4 10v56a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V26z"/>',l:'M27 44h44v38a7 7 0 0 1-7 7H34a7 7 0 0 1-7-7z',T:44,hw:22,p:[[11,84,.95]]},
+ press:{b:'<path class="dk-line" d="M50 6v16M40 6h20"/><rect class="dk" x="28" y="22" width="44" height="70" rx="5"/><path class="dk-line" d="M72 36h8v36h-8"/>',l:'M31 46h38v40a3 3 0 0 1-3 3H34a3 3 0 0 1-3-3z',T:46,hw:19,x:'<path class="dk-line" d="M31 44h38"/>',p:[[12,82,1]]},
+ chemex:{b:'<path class="dk" d="M30 10h40L57 44l15 36a9 9 0 0 1-8 12H36a9 9 0 0 1-8-12L43 44z"/><path d="M35 13h30L53 40h-6z" fill="#FFF6DC" opacity=".92"/>',l:'M37 64h26l6.5 15.500a6 6 0 0 1-5.5 9H35.500a6 6 0 0 1-5.5-9z',T:64,hw:13,x:'<rect x="41" y="37" width="18" height="13" rx="2" fill="#B9793A" stroke="#1B1B3A" stroke-width="1.1"/><path d="M41 43.500h18" stroke="#6B3F1D" stroke-width="1.2"/>',p:[[12,82,1]],nofx:1},
+ kalita:{b:'<path class="dk-line" d="M78 20h8v14H76"/><path class="dk" d="M20 14h60l-9 28H29z"/><path class="dk-line" d="M26 47h48"/><path class="dk" d="M30 54h40v24a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z"/>',l:'M33 70h34v8a9 9 0 0 1-9 9H42a9 9 0 0 1-9-9z',T:70,hw:17,bed:'M26 20h48l-5.5 18h-37z',p:[[12,82,1]],nofx:1},
+ dripper:{b:'<path class="dk" d="M18 14h64l-22 34H40z"/><path class="dk-line" d="M34 54h32"/><path class="dk" d="M30 60h40v22a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z"/>',l:'M33 76h34v6a7 7 0 0 1-7 7H40a7 7 0 0 1-7-7z',T:76,hw:17,bed:'M30 20h40l-12 20H42z',p:[[12,82,1]],nofx:1},
+ aero:{b:'<path class="dk-line" d="M40 4h20M50 4v10"/><rect class="dk" x="37" y="14" width="26" height="44" rx="3"/><path class="dk-line" d="M31 58h38" style="stroke-width:4"/><path class="dk-line" d="M70 68h6a6 6 0 0 1 0 13h-6"/><path class="dk" d="M30 64h40v20a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z"/>',l:'M33 76h34v8a5 5 0 0 1-5 5H38a5 5 0 0 1-5-5z',T:76,hw:17,bed:'M40 30h20v25H40z',p:[[14,40,1]],nofx:1},
+ cup:{b:'<path class="dk-line" d="M72 52h8a9 9 0 0 1 0 18h-10"/><path class="dk" d="M20 46h54v14a27 27 0 0 1-54 0z"/><ellipse class="dk" cx="47" cy="92" rx="36" ry="4"/>',T:47,hw:25,cx:47,surf:1,p:[[86,26,1.1]],nofx:1},
+ bowl:{b:'<path class="dk" d="M12 44h76c0 26-16 46-38 46S12 70 12 44z"/><rect class="dk" x="40" y="88" width="20" height="6" rx="2"/><g transform="rotate(28 78 26)"><rect class="dk" x="74" y="2" width="8" height="18" rx="3"/><path class="dk" d="M74 20q-7 14 4 24q11-10 4-24z"/></g>',T:45,hw:37,surf:1,p:[[18,24,1.1]],nofx:1}};
+window.__magic.art=function(L){
+  L=L||{};var v=V[L.v||(L.low?'low':'tall')]||V.tall,c=L.c&&L.c.length?L.c:['#FFC400'],id='dg'+(++N),T=v.T,cx=v.cx||50,o='',i,fill;
+  o+='<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="0" y2="0">';
+  for(i=0;i<c.length;i++)o+='<stop offset="'+(c.length===1?0:Math.round(i/(c.length-1)*100))+'%" stop-color="'+c[i]+'"/>';
+  o+='</linearGradient></defs>';fill='url(#'+id+')';
+  if(L.steam)o+='<path class="dk-line" d="M'+(cx-7)+' '+(T-16)+'c-4-6 4-8 0-14M'+(cx+5)+' '+(T-18)+'c-4-6 4-8 0-14"/>';
+  if(v.straw&&!L.ns)o+='<path d="'+v.straw+'" stroke="'+(L.sc||'#FF4F7B')+'" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+  o+=v.b;
+  if(v.bed)o+='<path d="'+v.bed+'" fill="'+c[0]+'"/>';
+  if(v.surf)o+='<ellipse cx="'+cx+'" cy="'+T+'" rx="'+v.hw+'" ry="'+(v.hw>30?7:5)+'" fill="'+fill+'"/>'+(L.crema?'<ellipse cx="'+cx+'" cy="'+T+'" rx="'+(v.hw-7)+'" ry="2.6" fill="'+L.crema+'" opacity=".85"/>':'')+(L.froth?'<g fill="#fff" opacity=".7"><circle cx="'+(cx-12)+'" cy="'+(T-1)+'" r="2.2"/><circle cx="'+(cx-4)+'" cy="'+(T+2)+'" r="1.6"/><circle cx="'+(cx+8)+'" cy="'+(T-1)+'" r="2.6"/><circle cx="'+(cx+16)+'" cy="'+(T+1)+'" r="1.5"/><circle cx="'+(cx+1)+'" cy="'+(T-2)+'" r="1.4"/></g>':'');
+  else o+='<path d="'+v.l+'" fill="'+fill+'"/>';
+  if(v.x)o+=v.x;
+  if(!v.nofx){
+    if(L.g==='cuc')o+='<path d="M41 '+(T+5)+'c11 9-9 17 2 27s-7 15 3 23" stroke="#4F9E33" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>';
+    if(L.ice)o+='<g fill="#fff" opacity=".55"><rect x="38" y="'+(T+6)+'" width="11" height="11" rx="2" transform="rotate(14 43 '+(T+11)+')"/><rect x="52" y="'+(T+13)+'" width="11" height="11" rx="2" transform="rotate(-12 57 '+(T+18)+')"/>'+(T<36?'<rect x="41" y="'+(T+27)+'" width="10" height="10" rx="2" transform="rotate(-8 46 '+(T+32)+')"/>':'')+'</g>';
+    if(L.bub)o+='<g fill="#fff" opacity=".8"><circle cx="44" cy="'+(T+26)+'" r="1.7"/><circle cx="56" cy="'+(T+18)+'" r="1.4"/><circle cx="49" cy="'+(T+10)+'" r="1.9"/><circle cx="58" cy="'+(T+31)+'" r="1.2"/><circle cx="41" cy="'+(T+14)+'" r="1.1"/></g>';
+    if(L.scoby)o+='<ellipse cx="50" cy="'+T+'" rx="'+(v.hw-.5)+'" ry="4.2" fill="#F6E7C8" stroke="#C9A66B" stroke-width="1.2"/><ellipse cx="46" cy="'+(T-.5)+'" rx="7" ry="1.3" fill="#fff" opacity=".7"/>';
+    if(L.foam)o+='<ellipse cx="50" cy="'+T+'" rx="'+v.hw+'" ry="4.5" fill="#fff"/><circle cx="43" cy="'+(T-2)+'" r="3" fill="#fff"/><circle cx="56" cy="'+(T-2.5)+'" r="3.6" fill="#fff"/>';
+    if(L.mint)o+='<g fill="#2FA455" stroke="#17703A" stroke-width="1"><ellipse cx="42" cy="'+(T-3)+'" rx="6.5" ry="3.4" transform="rotate(-32 42 '+(T-3)+')"/><ellipse cx="50" cy="'+(T-6)+'" rx="6.5" ry="3.4" transform="rotate(-82 50 '+(T-6)+')"/><ellipse cx="57" cy="'+(T-2)+'" rx="6" ry="3.2" transform="rotate(28 57 '+(T-2)+')"/></g>';
+    if(L.g==='basil')o+='<g fill="#2F8F3F" stroke="#17602A" stroke-width="1"><path d="M44 '+(T-1)+'c-8-6-7-14 1-17c6 5 6 12-1 17z"/><path d="M52 '+T+'c2-9 9-13 16-9c-1 8-8 11-16 9z"/></g>';
+    if(v.rim&&(L.g==='lime'||L.g==='cuc'||L.g==='lemon'||L.g==='orange'))o+='<g transform="translate('+v.rim[0]+' '+(v.rim[1]+2)+')">'+(L.g==='cuc'?wheel('#E4F5CC','#3F8F2B'):F[L.g])+'</g>';
+    if(v.rim&&L.g==='pine')o+='<path d="M'+(v.rim[0]-7)+' '+(v.rim[1]+6)+'l19-12l1 16z" fill="#FFD23F" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><path d="M'+(v.rim[0]+12)+' '+(v.rim[1]-6)+'l5-6l-1 8l6-3l-5 7z" fill="#2FA455"/>';
+  }
+  if(L.cloth)o+='<path d="M29 25c0-9 8-14 21-14s21 5 21 14z" fill="#FFF6DC" stroke="#1B1B3A" stroke-width="1.1"/><path d="M28 25h44" stroke="#D6145F" stroke-width="3.2" stroke-linecap="round"/>';
+  else if((L.v==='jar'))o+='<rect class="dk" x="33" y="12" width="34" height="12" rx="3"/>';
+  if(L.tap)o+='<path d="M73 72h8v9" stroke="#1B1B3A" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M73 72h8v9" stroke="#FFC400" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  (L.f||[]).slice(0,v.p.length).forEach(function(k,j){if(F[k])o+='<g transform="translate('+v.p[j][0]+' '+v.p[j][1]+') scale('+v.p[j][2]+')">'+F[k]+'</g>'});
+  return o;
+};
+/* dobór ilustracji z nazwy i składników (także dla własnych przepisów) */
+var KW=[['truskaw','strawberry','#FF6F91'],['banan','banana','#FFE38A'],['mango','mango','#FFB03B'],['jag[oó]d|borów','berry','#7A5BC0'],['wiś','cherry','#B3123F'],['malin','rasp','#E0457B'],
+ ['marakui|marakuj','passion','#F7C331'],['ananas','pineapple','#FFD23F'],['kiwi','kiwi','#9CCF4F'],['awokado','avocado','#B9D879'],['arbuz','melon','#FF5C7A'],['marchw|marchew','carrot','#FF8A1F'],
+ ['burak|zakwas','beet','#A3123F'],['kurkum','turmeric','#F5A21F'],['imbir|chrzan','ginger','#F0D27A'],['szpinak|jarmuż|sałat|szałw|tymian|zielon','leaf','#5DAE3B'],['mięt','mint','#9BD45A'],
+ ['ogór','cucumber','#BFE3A0'],['seler','celery','#A8D46A'],['matcha|matchy|yerba|herbat','tea','#7FB23A'],['espresso|(?:^|[^a-ząćęłńóśźż])kaw','bean','#6B3F1D'],['kakao|czekolad|mocha','cocoa','#7A4A2B'],
+ ['orzech|migdał|masł','nut','#C9A27A'],['owsian|owies|płatk','oat','#EAD7B0'],['kokos|colada','coconut','#F5F1E2'],['pomarańcz','orange','#FF9A1F'],['cytryn','lemon','#FFE96B'],['limonk','lime','#CDE77A'],
+ ['jabł|szarlot','apple','#E6D36A'],['grusz','pear','#D9E28A'],['kapust','cabbage','#DCE8B0'],['hibisk','hibiscus','#C2185B'],['cynamon','cinnamon','#C98F52'],['chili|cayenne','chili','#E0242B'],
+ ['czosn|cebul','garlic','#F3EBD0'],['mi[oó]d','honey','#F2B632'],['daktyl','date','#8A5A2B']];
+KW.forEach(function(k){k[0]=new RegExp(k[0],'i')});
+function mix(a,b,t){function p(h,i){return parseInt(h.slice(1+i*2,3+i*2),16)}var o='#',i,x;for(i=0;i<3;i++){x=Math.round(p(a,i)*(1-t)+p(b,i)*t).toString(16);o+=x.length<2?'0'+x:x}return o}
+function hits(t,found){var pos=[];KW.forEach(function(k){var m=k[0].exec(t);if(m&&!found.some(function(f){return f[1]===k[1]}))pos.push([m.index,k])});pos.sort(function(a,b){return a[0]-b[0]});pos.forEach(function(x){found.push(x[1])})}
+window.__magic.guess=function(vessel,title,lines,base){
+  var found=[];hits(title||'',found);(lines||[]).forEach(function(l){if(found.length<4)hits(l,found)});
+  var a=found[0],b=found[1],c1=a?a[2]:(base||'#FFC400'),c2=b?b[2]:mix(c1,'#FFFFFF',.35),L={v:vessel,f:found.slice(0,2).map(function(x){return x[1]})};
+  if(vessel==='shake'){c1=mix(c1,'#FFFFFF',.12);L.c=[c1,mix(mix(c1,c2,.4),'#FFFFFF',.3)];L.foam=1}
+  else if(vessel==='shot'){L.c=[c1,mix(c1,c2,.35)]}
+  else L.c=[c1,mix(c1,c2,.55)];
+  if(/mięt/i.test((title||'')+' '+(lines||[]).join(' '))&&vessel!=='shot')L.mint=1;
+  if(/lod|lód/i.test((lines||[]).join(' '))&&vessel!=='shake'&&vessel!=='shot')L.ice=1;
+  return L;
+};
+})();
 try{window.__magic.link=decodeURIComponent(((location.hash||'').match(/^#kaseta=(.+)$/)||[])[1]||'')}catch(e){window.__magic.link=''}
 /* ---------- Magic Cafe: silnik wiedzy i oceny zdjęć (Supabase) ----------
    W artefakcie Claude działa window.claude.use('sample'). Na stronie publicznej
@@ -4224,25 +4335,18 @@ function stepsFor(r,T,eq,n){
   return ['Pokrój składniki i włóż je do '+(eq==='t'?'naczynia miksującego':'blendera')+'. Dolej '+nf(water,0)+' ml zimnej wody.',eq==='t'?'Miksuj 1 minutę na obrotach 10.':'Blenduj minutę na najwyższych obrotach.','Przecedź przez gęste sitko albo woreczek do mleka roślinnego i dociśnij miąższ.',r.after||null,end];
 }
 
-/* ---------- ilustracje mocktaili: szklanka z warstwami, lodem i dekoracją ---------- */
-var mockN=0;
-function mockArt(L){
-  var id='mkg'+(++mockN),low=!!L.low,c=L.c,o='',i;
-  var body=low?'M24 38h52l-5 54H29z':'M29 18h42l-6 74H35z',liq=low?'M27 49h46l-3.8 40H30.8z':'M32 31h36l-4.8 58H36.8z',T=low?49:31,R=low?38:18;
-  o+='<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="0" y2="0">';
-  for(i=0;i<c.length;i++)o+='<stop offset="'+(c.length===1?0:Math.round(i/(c.length-1)*100))+'%" stop-color="'+c[i]+'"/>';
-  o+='</linearGradient></defs>';
-  if(!low)o+='<path d="M66 3L57 '+(T+16)+'" stroke="#FF4F7B" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
-  o+='<path class="dk" d="'+body+'"/><path d="'+liq+'" fill="url(#'+id+')"/>';
-  if(L.g==='cuc')o+='<path d="M41 '+(T+5)+'c11 9-9 17 2 27s-7 15 3 23" stroke="#4F9E33" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>';
-  if(L.ice)o+='<g fill="#fff" opacity=".55"><rect x="38" y="'+(T+6)+'" width="11" height="11" rx="2" transform="rotate(14 43 '+(T+11)+')"/><rect x="52" y="'+(T+13)+'" width="11" height="11" rx="2" transform="rotate(-12 57 '+(T+18)+')"/>'+(low?'':'<rect x="41" y="'+(T+27)+'" width="10" height="10" rx="2" transform="rotate(-8 46 '+(T+32)+')"/>')+'</g>';
-  if(L.foam)o+='<ellipse cx="50" cy="'+T+'" rx="'+(low?23:18)+'" ry="4.5" fill="#fff"/><circle cx="43" cy="'+(T-2)+'" r="3" fill="#fff"/><circle cx="56" cy="'+(T-2.5)+'" r="3.6" fill="#fff"/>';
-  if(L.mint)o+='<g fill="#2FA455" stroke="#17703A" stroke-width="1"><ellipse cx="42" cy="'+(T-3)+'" rx="6.5" ry="3.4" transform="rotate(-32 42 '+(T-3)+')"/><ellipse cx="50" cy="'+(T-6)+'" rx="6.5" ry="3.4" transform="rotate(-82 50 '+(T-6)+')"/><ellipse cx="57" cy="'+(T-2)+'" rx="6" ry="3.2" transform="rotate(28 57 '+(T-2)+')"/></g>';
-  if(L.g==='basil')o+='<g fill="#2F8F3F" stroke="#17602A" stroke-width="1"><path d="M44 '+(T-1)+'c-8-6-7-14 1-17c6 5 6 12-1 17z"/><path d="M52 '+T+'c2-9 9-13 16-9c-1 8-8 11-16 9z"/></g>';
-  if(L.g==='lime'||L.g==='cuc'){var gx=low?73:70,gy=R+2,st=L.g==='lime'?'#5FA728':'#3F8F2B',fl=L.g==='lime'?'#DDF39A':'#E4F5CC';
-    o+='<circle cx="'+gx+'" cy="'+gy+'" r="10" fill="'+fl+'" stroke="'+st+'" stroke-width="2.6"/><g stroke="'+st+'" stroke-width="1.3" opacity=".8"><path d="M'+gx+' '+(gy-7)+'v14M'+(gx-7)+' '+gy+'h14M'+(gx-5)+' '+(gy-5)+'l10 10M'+(gx+5)+' '+(gy-5)+'l-10 10"/></g>'}
-  if(L.g==='pine')o+='<path d="M63 '+(R+6)+'l19-12l1 16z" fill="#FFD23F" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><path d="M82 '+(R-6)+'l5-6l-1 8l6-3l-5 7z" fill="#2FA455"/>';
-  return o;
+/* ---------- ilustracje: mocktaile mają własny opis (look), reszta jest dobierana z nazwy i składników ---------- */
+var mockArt=window.__magic.art,ZV={zakwas:'jar',zshot:'shot',kapusta:'shot',oxymel:'bottle',fire:'bottle',switchel:'jug',tepache:'jar'},
+  ZL={zakwas:{v:'jar',c:['#7D0C3C','#B3124F'],f:['beet','garlic']},oxymel:{v:'bottle',c:['#D9902A','#F2C04A'],f:['honey','leaf']},fire:{v:'bottle',c:['#C9781F','#F0B040'],f:['chili','garlic']},
+    switchel:{v:'jug',c:['#E0B84A','#F5E29A'],ice:1,f:['ginger']},tepache:{v:'jar',c:['#D99A1F','#F5CC4A'],bub:1,f:['pineapple','cinnamon']},kapusta:{v:'shot',c:['#C9D98A','#E6EFC0'],f:['cabbage','apple']}};
+function lookFor(r,key){
+  if(r.look)return r.look;
+  if(key==='zakwasy'&&ZL[r.id])return ZL[r.id];
+  var x=r.own,ves=key==='shaki'?'shake':key==='soki'?'juice':key==='shoty'?'shot':ZV[r.id]||'jar';
+  var lines=x?x.ing:r.ing.map(function(it){return it[2]||''});
+  var L=window.__magic.guess(ves,r.name,lines,key==='shoty'&&r.cat==='kofeina'?'#6B3F1D':null);
+  if(!x)r.look=L;
+  return L;
 }
 function mockSvg(L){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+mockArt(L)+'</svg>'}
 
@@ -4328,13 +4432,14 @@ function card(key,r,T,eq,n,hk){
         h('button',{class:'btn ghost small',type:'button',text:'Usuń',onclick:function(){confirmDel=x.id;renderTab(key)}}));
   }
   var thumb=null,poster=null;
-  if(r.look){
-    thumb=h('span',{class:'mk-thumb','aria-hidden':'true'});thumb.innerHTML=mockSvg(r.look);
-    var pa=h('span',{class:'mk-art','aria-hidden':'true'});pa.innerHTML=mockSvg(r.look);
-    poster=h('div',{class:'mk-poster wide'},h('div',{class:'mk-sun','aria-hidden':'true'}),h('div',{class:'mk-txt'},h('span',{class:'mk-tag',text:c[0]+' · '+(r.time||'')}),h('strong',{text:r.name}),h('span',{class:'mk-src',text:r.src})),pa);
+  var LK=lookFor(r,key);
+  if(LK){
+    thumb=h('span',{class:'mk-thumb mk-'+key,'aria-hidden':'true'});thumb.innerHTML=mockSvg(LK);
+    var pa=h('span',{class:'mk-art','aria-hidden':'true'});pa.innerHTML=mockSvg(LK);
+    poster=h('div',{class:'mk-poster wide mk-'+key},h('div',{class:'mk-sun','aria-hidden':'true'}),h('div',{class:'mk-txt'},h('span',{class:'mk-tag',text:[c[0],r.time].filter(Boolean).join(' · ')}),h('strong',{text:r.name}),h('span',{class:'mk-src',text:r.src})),pa);
   }
   var shareRow=h('div',{class:'row wide'},h('button',{class:'btn ghost small',type:'button',text:'Udostępnij ten napój',onclick:function(){if(window.MC_SHARE)window.MC_SHARE('b:'+key+':'+r.id)}}));
-  var d=h('details',{class:'recipe'+(r.look?' has-art':''),id:key+'-'+r.id,open:!!open[key+r.id]},
+  var d=h('details',{class:'recipe has-art',id:key+'-'+r.id,open:!!open[key+r.id]},
     h('summary',null,thumb,h('h3',{text:r.name}),h('span',{class:'meta',text:[r.src,r.time,r.prot?'ok. '+r.prot+' g białka':null,r.caf].filter(Boolean).join(' · ')}),
       h('span',{class:'tags',style:'flex-direction:row;align-items:center'},h('span',{class:'pill '+c[1],text:c[0]}),star)),
     h('div',{class:'body'},poster,
@@ -4407,7 +4512,7 @@ App.extras.push(function(){
   list($('#rules'),RULES);list($('#cautions'),CAUTIONS);faqList($('#faq'),FAQ);factGrid($('#facts'),FACTS);
   var w=$('#weights');WEIGHTS.forEach(function(x){w.append(h('dt',{text:x[0]}),h('dd',{text:x[1]}))});
 });
-if(window.__magic)window.__magic.bar={tabs:TABS,mockArt:mockArt,line:function(it){return ing(it,1,1)},steps:function(r,key){var eq=App.state.eq;if(key==='shaki'&&eq==='w')eq='b';return (r.own?stepsFor({},TABS.shaki,eq,1):stepsFor(r,TABS[key],eq,1)).filter(Boolean)},own:ownList,isFav:isFav,toggleFav:function(id){toggleFav(id);renderAll()},play:function(key,id){App.state[key].f='all';open[key+id]=true;go(key);renderTab(key);var el=$('#'+key+'-'+id);if(el)el.scrollIntoView({block:'start'})}};
+if(window.__magic)window.__magic.bar={tabs:TABS,look:lookFor,line:function(it){return ing(it,1,1)},steps:function(r,key){var eq=App.state.eq;if(key==='shaki'&&eq==='w')eq='b';return (r.own?stepsFor({},TABS.shaki,eq,1):stepsFor(r,TABS[key],eq,1)).filter(Boolean)},own:ownList,isFav:isFav,toggleFav:function(id){toggleFav(id);renderAll()},play:function(key,id){App.state[key].f='all';open[key+id]=true;go(key);renderTab(key);var el=$('#'+key+'-'+id);if(el)el.scrollIntoView({block:'start'})}};
 start();
 sync('bar');
 })();
@@ -4507,7 +4612,24 @@ var ART={
   shake:'<path class="dk-line" d="M60 4l-7 26"/><path class="dk" d="M24 26h52l-6 66H30z"/><path class="dk-liq" fill="{c}" d="M27 40h46l-5 49H32z"/><ellipse class="dk-white" cx="50" cy="38" rx="23" ry="6" opacity=".9"/>',
   juice:'<path class="dk" d="M26 22h48l-5 70H31z"/><path class="dk-liq" fill="{c}" d="M29 36h42l-4 53H33z"/><circle class="dk" cx="74" cy="22" r="12"/><path class="dk-line" d="M74 10v24M62 22h24"/>',
   shot:'<path class="dk-line" d="M50 6v10M30 12l5 9M70 12l-5 9"/><path class="dk" d="M32 34h36l-5 58H37z"/><path class="dk-liq" fill="{c}" d="M35 54h30l-3 35H38z"/>'};
-function artInner(it){return it.look&&M.bar&&M.bar.mockArt?M.bar.mockArt(it.look):(ART[it.art]||ART.shake).replace(/\{c\}/g,it.col||'#FFC400')}
+/* ilustracje kaset kombuchy, kawy i matchy (bar dobiera swoje sam) */
+var LOOKS={
+ 'k:p:classic':{v:'jar',cloth:1,scoby:1,c:['#A85A1A','#D98A2E'],f:['tea']},'k:p:sylwia':{v:'jar',cloth:1,scoby:1,c:['#C98A2A','#EFC25A'],f:['honey','tea']},
+ 'k:r:jun':{v:'jar',cloth:1,scoby:1,c:['#D9B84A','#F3E08A'],bub:1,f:['honey','tea']},'k:r:cb':{v:'jar',cloth:1,scoby:1,tap:1,c:['#A85A1A','#D98A2E'],f:['tea']},
+ 'k:r:coffee':{v:'jar',cloth:1,scoby:1,c:['#3A2010','#6B3F1D'],f:['bean']},'k:r:mate':{v:'jar',cloth:1,scoby:1,c:['#7C8F2B','#B5C45A'],f:['tea']},
+ 'k:r:hib':{v:'jar',cloth:1,scoby:1,c:['#9C1248','#D83A7A'],f:['hibiscus','tea']},'k:r:white':{v:'jar',cloth:1,scoby:1,c:['#D9C07A','#F3E6B0'],f:['tea']},
+ 'k:r:mango':{v:'bottle',bub:1,c:['#F08A1F','#FFC04A'],f:['mango','chili']},'k:r:ginger':{v:'bottle',bub:1,c:['#E0BE4A','#F5E08A'],f:['ginger','lemon']},
+ 'k:r:hibf2':{v:'bottle',bub:1,c:['#B3124F','#E84A85'],f:['hibiscus','lime']},'k:r:lilikoi':{v:'bottle',bub:1,c:['#F0A81F','#FFD95A'],f:['passion']},
+ 'k:r:apple':{v:'bottle',bub:1,c:['#D99A2E','#F0C86A'],f:['apple','cinnamon']},'k:r:rasp':{v:'bottle',bub:1,c:['#C2245A','#F06A95'],f:['rasp']},
+ 'k:r:pine':{v:'bottle',bub:1,c:['#EBC02A','#FFE680'],f:['pineapple','mint']},'k:r:coco':{v:'bottle',bub:1,c:['#E9E2C8','#FFFDF0'],f:['coconut','pineapple']},
+ 'k:r:spritz':{v:'tall',ice:1,bub:1,g:'orange',c:['#E0A83A','#F7DE9A']},
+ 'k:esp':{v:'cup',steam:1,c:['#3A1E0C','#5A3418'],crema:'#D9A066',f:['bean']},'k:v60':{v:'dripper',c:['#4A2A14','#8A5A2B'],f:['bean']},
+ 'k:cold':{v:'tall',ice:1,ns:1,c:['#1E0F06','#5A3418'],f:['bean']},'k:batch':{v:'jug',steam:1,c:['#3A1E0C','#6B3F1D'],f:['bean']},
+ 'c:m:0':{v:'chemex',c:['#4A2A14','#8A5A2B'],f:['bean']},'c:m:1':{v:'kalita',c:['#4A2A14','#8A5A2B'],f:['bean']},
+ 'c:m:2':{v:'aero',c:['#4A2A14','#7A4A2B'],f:['bean']},'c:m:3':{v:'press',c:['#2E1A0E','#6B3F1D'],f:['bean']},
+ 'm:usucha':{v:'bowl',froth:1,c:['#6BAA3A','#8CC152'],f:['tea']},'m:koicha':{v:'bowl',c:['#2F6B14','#3F7D1F'],f:['tea']},
+ 'm:latte':{v:'tall',ns:1,foam:1,c:['#F4F1E4','#F4F1E4','#B9DA8A','#6BAA3A']},'m:zimna':{v:'tall',ice:1,g:'lemon',c:['#5E9E2E','#A5D46A']}};
+function artInner(it){return it.look&&M.art?M.art(it.look):(ART[it.art]||ART.shake).replace(/\{c\}/g,it.col||'#FFC400')}
 function svg(it){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+artInner(it)+'</svg>'}
 var KCOL={jun:'#E3C56B',cb:'#B86A22',coffee:'#5A3418',mate:'#8FA33B',hib:'#C2185B',white:'#EAD9A0',mango:'#F5A623',ginger:'#EFD36A',hibf2:'#D81B60',lilikoi:'#F7C331',apple:'#E8B04A',rasp:'#D83A6A',pine:'#F4D03F',coco:'#F3F0E0',spritz:'#F0C36B'};
 var BCOL={owoc:'#FF8FB3',zielone:'#7BC043',kofeina:'#7A4A2B',bialko:'#C9A27A',sniad:'#F0D9A8',own:'#9AD0F5',korzenne:'#FF8A1F',owocowe:'#FF4F6D',swieze:'#FFC83D',zakwas:'#A3123F',ocet:'#D9A441',ferment:'#F2B632',tropik:'#FF8A3D',mieta:'#9BD45A',owocm:'#E0245E'};
@@ -4557,7 +4679,7 @@ function catalog(){
     ['shaki','soki','shoty','mocktaile','zakwasy'].forEach(function(key){
       B.tabs[key].list.concat(key==='shaki'?B.own():[]).forEach(function(r){
         var x=r.own;
-        out.push({id:'b:'+key+':'+r.id,favId:key+':'+r.id,mod:'bar',look:r.look,genre:x?'wlasne':key==='shaki'?GM[r.grp]||'komedia':KG[key],title:r.name,
+        out.push({id:'b:'+key+':'+r.id,favId:key+':'+r.id,mod:'bar',look:B.look(r,key),genre:x?'wlasne':key==='shaki'?GM[r.grp]||'komedia':KG[key],title:r.name,
           time:r.time||(key==='shoty'?'5 minut':'3 minuty'),src:r.src,art:key==='shaki'?'shake':key==='soki'?'juice':key==='shoty'?'shot':key==='mocktaile'?'tall':ZART[r.id]||'jar',
           col:key==='shoty'&&r.cat==='kofeina'?'#6B3F1D':BCOL[r.cat]||'#FFC400',stick:x?'REC':r.prot?r.prot+' g':key==='mocktaile'&&r.id==='magic'?'NEW':null,
           back:function(){var tech=[];if(r.prot)tech.push(['Białko','ok. '+r.prot+' g']);if(r.caf)tech.push(['Kofeina',r.caf.replace('ok. ','').replace(' kofeiny','')]);
@@ -4566,6 +4688,7 @@ function catalog(){
       });
     });
   }
+  out.forEach(function(it){if(!it.look&&LOOKS[it.id])it.look=LOOKS[it.id]});
   return out;
 }
 function isFav(it){return it.favId&&M.bar?M.bar.isFav(it.favId):state.fav.indexOf(it.id)>=0}
@@ -4698,13 +4821,13 @@ function makeCard(it){
     do{x.font=fs+'px '+DISP;lines=wrapText(x,title,960);fs-=8}while(lines.length>2&&fs>56);
     fs+=8;lines=lines.slice(0,2);y=ay+ah+48+fs;
     x.fillStyle='#fff';lines.forEach(function(l){x.fillText(l,60,y);y+=fs*1.08});
-    y+=-fs*1.08+54;
+    y+=-fs*1.08+62;
     x.font='40px '+OSD;x.fillStyle='#FFC400';
     var meta=('Reżyseria: '+(it.src||'Magic Cafe')).toUpperCase();if(x.measureText(meta).width>960){while(x.measureText(meta+'…').width>960&&meta.length>10)meta=meta.slice(0,-1);meta=meta.replace(/[\s,]+$/,'')+'…'}
     x.fillText(meta,60,y);y+=28;
     x.fillStyle='rgba(255,255,255,.25)';x.fillRect(60,y,960,3);y+=52;
     /* składniki */
-    var cast=b.cast||[],maxY=H-112,lh=41,cut=false;
+    var cast=b.cast&&b.cast.length?b.cast:b.script&&b.script.length?b.script:b.syn?[b.syn]:[],maxY=H-112,lh=41,cut=false;
     x.font='600 31px '+BODY;
     for(i=0;i<cast.length&&!cut;i++){
       var ls=wrapText(x,cast[i],900);
@@ -4749,6 +4872,7 @@ function openShare(it){
 function findItem(id){var arr=catalog(),i;for(i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
 $('#case-share').addEventListener('click',function(){if(cur)openShare(cur)});
 dlg.addEventListener('close',closeShare);
+M.catalog=catalog;
 window.MC_SHARE=function(id){var it=findItem(id);if(!it)return;openCase(it);openShare(it)};
 function openLink(id){var it=id&&findItem(id);if(!it)return false;show('store',true);openCase(it);return true}
 window.addEventListener('hashchange',function(){var m=/^#kaseta=(.+)$/.exec(location.hash||'');if(!m)return;var id='';try{id=decodeURIComponent(m[1])}catch(e){}
