@@ -1,6 +1,6 @@
 # Magic Cafe
 
-Wypożyczalnia napojów i dobrych momentów: kombucha, kawa, matcha, shaki, soki i shoty jako kasety VHS z przepisem na odwrocie.
+Wypożyczalnia napojów i dobrych momentów: kombucha, kawa, matcha, shaki, soki, shoty i mocktaile jako kasety VHS z przepisem na odwrocie.
 
 Strona: https://piomiz.github.io/magiccafe/
 
@@ -40,3 +40,7 @@ Dane: tabele `magiccafe.roasters` i `magiccafe.coffees`. Oferty pobiera Edge Fun
 (Shopify `/products.json`, WooCommerce Store API), uruchamiana przez pg_cron `magiccafe-sync-palarnie` co 10 minut po 2 palarnie,
 każda palarnia raz na ok. 20 h. Wyszukiwanie: akcja `coffees` w funkcji `magiccafe`.
 Kod: `supabase/functions/magiccafe-sync/index.ts`. Palarnia, która nie chce być na liście: `consent_status = 'odmowa'` w `magiccafe.roasters`.
+
+## Shaki → Mocktaile
+Zakładka z drinkami bez alkoholu (lista `MOCKTAILE` w index.html, obok `SHAKI`, `SOKI`, `SHOTY`, `ZAKWASY`). Każdy przepis ma własne kroki,
+składniki przeliczają się na liczbę szklanek. Na półkach to gatunek „Kino wakacyjne” (`wakacje`). Pierwszy przepis: Magic Island z Pool Baru Sofitel Barú Cartagena.

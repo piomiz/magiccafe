@@ -435,6 +435,7 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
 .g-familijne{--ca:#FFC400;--cb:#23287A;--cbt:#fff;--ct:#15153A;--cp:repeating-conic-gradient(from 0deg at 50% 60%,#FFD84D 0 10deg,#FFC400 10deg 20deg)}
 .g-przygoda{--ca:#0F5A3A;--cb:#FFC400;--cbt:#15153A;--ct:#fff;--cp:linear-gradient(#F26A1B 0 22%,#F7A531 22% 44%,#1E7A4E 44% 100%)}
 .g-sensacja{--ca:#111;--cb:#FF2E63;--cbt:#fff;--ct:#fff;--cp:repeating-linear-gradient(0deg,transparent 0 1.4em,rgba(255,46,99,.45) 1.4em 1.5em),repeating-linear-gradient(90deg,transparent 0 1.4em,rgba(255,46,99,.45) 1.4em 1.5em),#111}
+.g-wakacje{--ca:#0B7C93;--cb:#FF4F7B;--cbt:#fff;--ct:#fff;--cp:radial-gradient(circle at 50% 44%,#FFE08A 0 16%,transparent 17%),linear-gradient(#FF9F3B 0 24%,#FF5E8A 24% 44%,#0B7C93 44% 100%)}
 .g-klasyka{--ca:#5A1A31;--cb:#E8D8A8;--cbt:#3A0F1F;--ct:#F7EBD0;--cp:repeating-linear-gradient(90deg,#3A0F1F 0 .5em,transparent .5em 1.5em) 0 0/100% .9em no-repeat,repeating-linear-gradient(90deg,#3A0F1F 0 .5em,transparent .5em 1.5em) 0 100%/100% .9em no-repeat,#8A2B4B}
 .g-wlasne{--ca:#F2F2EC;--cb:#15153A;--cbt:#fff;--ct:#15153A;--cp:linear-gradient(#E4002B 0 8%,#FF7A00 8% 16%,#FFC400 16% 24%,#0D8F6F 24% 32%,#2456C8 32% 40%,#F2F2EC 40% 100%)}
 .dk{stroke:var(--ct,#fff);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:rgba(255,255,255,.3)}
@@ -1221,10 +1222,11 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
       </svg>
       <span>Aloha Bar</span>
     </div>
-    <nav class="tabs" aria-label="Widoki">
+    <nav class="tabs" style="--tabs:6" aria-label="Widoki">
       <button class="tab" data-tab="shaki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l-1.2 12H8.2zM7.5 12h9M13 8l2-5"/></svg><span>Shaki</span></button>
       <button class="tab" data-tab="soki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Soki</span></button>
       <button class="tab" data-tab="shoty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l-1 13H9zM8.5 12h7M12 2v2M8 3l1 1.5M16 3l-1 1.5"/></svg><span>Shoty</span></button>
+      <button class="tab" data-tab="mocktaile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-7 8zM12 13v7M8 20h8M15 3l-2 5"/></svg><span>Mocktaile</span></button>
       <button class="tab" data-tab="zakwasy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M7 6h10M7 6c-1.2 1-2 2.2-2 4v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-8c0-1.8-.8-3-2-4"/></svg><span>Zakwasy</span></button>
       <button class="tab" data-tab="wiedza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><span>Wiedza</span></button>
     </nav>
@@ -1234,7 +1236,7 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
   <main class="view" id="bar-view-shaki">
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Shaki · soki · shoty · zakwasy</p>
+        <p class="eyebrow">Shaki · soki · shoty · mocktaile · zakwasy</p>
         <h1>Bar sokowy we własnej kuchni.</h1>
         <p class="lede">Przepisy w stylu znanych barów sokowych, klasyki z całego świata i fermentowane shoty. Wybierz sprzęt i liczbę porcji, a składniki przeliczą się same.</p>
         <div class="row">
@@ -1270,6 +1272,14 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
         <p class="lede">Imbir, kurkuma i burak wyciskane na świeżo oraz shoty z kofeiną. Ustaw liczbę shotów i ostrość.</p></div>
     </section>
     <div id="bar-shoty-mount"></div>
+  </main>
+
+  <main class="view" id="bar-view-mocktaile" hidden>
+    <section class="sec">
+      <div class="sec-head"><p class="eyebrow">Mocktaile</p><h2>Orzeźwiające drinki bez alkoholu</h2>
+        <p class="lede">Koktajle z wakacyjnych barów do zrobienia w szklance: kruszony lód, mięta, limonka i bąbelki. Zaczyna Magic Island z Pool Baru w Sofitel Barú Cartagena.</p></div>
+    </section>
+    <div id="bar-mocktaile-mount"></div>
   </main>
 
   <main class="view" id="bar-view-zakwasy" hidden>
@@ -3926,14 +3936,15 @@ function start(){
 
 (function(){
 App.key='aloha-bar-v1';
-load({_t:0,fav:[],own:[],eq:'b',shaki:{n:1,f:'all'},soki:{n:1,f:'all'},shoty:{n:7,p:50,f:'all'},zakwasy:{n:1,f:'all'}});
-App.tabs=['shaki','soki','shoty','zakwasy','wiedza'];
+load({_t:0,fav:[],own:[],eq:'b',shaki:{n:1,f:'all'},soki:{n:1,f:'all'},shoty:{n:7,p:50,f:'all'},mocktaile:{n:1,f:'all'},zakwasy:{n:1,f:'all'}});
+App.tabs=['shaki','soki','shoty','mocktaile','zakwasy','wiedza'];
 var EQ=[['b','Blender'],['w','Wyciskarka'],['t','Thermomix']];
 var JJ='W stylu Joe & The Juice';
 
 /* ---------- ilości i odmiana ---------- */
 var U={tsp:['łyżeczka','łyżeczki','łyżeczek'],tbsp:['łyżka','łyżki','łyżek'],ice:['kostka lodu','kostki lodu','kostek lodu'],date:['daktyl','daktyle','daktyli'],
-  clove:['ząbek czosnku','ząbki czosnku','ząbków czosnku'],leaf:['liść laurowy','liście laurowe','liści laurowych']};
+  clove:['ząbek czosnku','ząbki czosnku','ząbków czosnku'],leaf:['liść laurowy','liście laurowe','liści laurowych'],
+  mint:['listek mięty','listki mięty','listków mięty'],basil:['listek bazylii','listki bazylii','listków bazylii']};
 function pl(n,f){if(n%1!==0)return f[1];if(n===1)return f[0];var d=n%10,dd=n%100;return d>=2&&d<=4&&!(dd>=12&&dd<=14)?f[1]:f[2]}
 function qty(v){if(v>=50)v=Math.round(v/10)*10;else if(v>=10)v=Math.round(v/5)*5;else if(v>=3)v=Math.round(v);else v=Math.round(v*2)/2;return v||0.5}
 function ing(it,k,hot){
@@ -4090,6 +4101,39 @@ var SHOTY=[
   ing:[[5,'g','yerba mate'],[60,'ml','wody o temperaturze 75 °C'],[10,'ml','soku z cytryny'],[3,'g','startego imbiru','hot'],[0.5,'tsp','miodu']],
   steps:['Zalej yerbę wodą i parz 5 minut.','Przecedź, dodaj sok z cytryny, imbir i miód.','Ostudź. W lodówce wytrzyma 2 dni.'],
   tip:'Wrzątek robi z yerby gorzki napar. Trzymaj się 70–80 °C.'}];
+var MOCKTAILE=[
+ {id:'magic',cat:'tropik',name:'Magic Island',src:'Pool Bar, Sofitel Barú Cartagena',time:'5 minut',
+  ing:[[60,'g','truskawek (3–4 sztuki na szklankę)'],[50,'ml','pulpy z marakui, świeżej z pestkami albo przecieru'],[20,'ml','świeżego soku z limonki'],[8,'mint',''],[10,'ml','syropu cukrowego, jeśli owoce są kwaśne'],[90,'ml','schłodzonego ginger ale'],[null,'','kruszony lód do pełna i plasterek limonki na rant']],
+  steps:['Zblenduj albo dokładnie rozgnieć truskawki z syropem cukrowym i wlej je na dno wysokiej szklanki. To czerwona warstwa na dole.','Połóż na truskawkach miętę, wlej sok z limonki i lekko dociśnij muddlerem albo końcem wałka. Mięta ma puścić aromat, a nie porwać się na strzępy.','Zasyp szklankę prawie do pełna kruszonym lodem i wlej na lód pulpę z marakui. Zatrzyma się wyżej i da pomarańczowe przejście.','Powoli dolej ginger ale. Raz albo dwa unieś składniki łyżką od spodu, żeby warstwy zostały widoczne.','Zatknij plasterek limonki na rancie i podawaj ze słomką.'],
+  tip:'Bez świeżej marakui użyj przecieru ze słoika albo mrożonej pulpy. W wersji dla dorosłych dodaj 40–50 ml białego rumu razem z marakują.'},
+ {id:'coco',cat:'tropik',name:'Limonada de coco',src:'Klasyk z Cartageny i karaibskiego wybrzeża Kolumbii',time:'3 minuty',
+  ing:[[100,'ml','gęstego mleczka kokosowego'],[30,'ml','świeżego soku z limonki'],[20,'ml','syropu cukrowego'],[50,'ml','zimnej wody'],[8,'ice','']],
+  steps:['Wstrząśnij puszką mleczka kokosowego, żeby tłuszcz połączył się z wodą.','Wrzuć wszystko do blendera albo Thermomixa i miksuj 30–40 sekund, aż lód zmieni się w gęsty, biały śnieg.','Spróbuj. Ma być wyraźnie kwaśna i słodka jednocześnie, więc w razie potrzeby dodaj limonki albo syropu.','Przelej do schłodzonej szklanki i zetrzyj na wierzch odrobinę skórki z limonki.'],
+  tip:'W Kolumbii robi się ją na słodzonym kremie kokosowym. Z nim pomiń syrop cukrowy.'},
+ {id:'pinafizz',cat:'tropik',name:'Ananas, imbir i mięta',src:'Tropikalny fizz na ginger ale',time:'3 minuty',
+  ing:[[90,'ml','soku z ananasa, najlepiej świeżo wyciśniętego'],[15,'ml','świeżego soku z limonki'],[6,'mint',''],[100,'ml','schłodzonego ginger ale'],[null,'','kruszony lód do pełna i trójkąt ananasa do dekoracji']],
+  steps:['Rozetrzyj miętę w dłoniach i wrzuć ją do wysokiej szklanki.','Zasyp szklankę kruszonym lodem, wlej sok z ananasa i sok z limonki.','Dolej ginger ale i raz zamieszaj od spodu.','Udekoruj trójkątem ananasa.'],
+  tip:'Ostrzejszą wersję da piwo imbirowe (ginger beer) zamiast ginger ale albo cienki plasterek świeżego imbiru w szklance.'},
+ {id:'mojito',cat:'mieta',name:'Mojito bez alkoholu',src:'Kubański klasyk w wersji virgin',time:'3 minuty',
+  ing:[[10,'mint',''],[25,'ml','świeżego soku z limonki'],[15,'ml','syropu cukrowego'],[120,'ml','mocno gazowanej wody'],[null,'','kruszony lód do pełna, ćwiartka limonki i gałązka mięty']],
+  steps:['Wrzuć miętę do wysokiej szklanki, wlej sok z limonki i syrop. Lekko dociśnij muddlerem.','Zasyp szklankę kruszonym lodem i dolej wodę gazowaną.','Zamieszaj od spodu długą łyżką, żeby mięta rozeszła się po całej szklance.','Udekoruj gałązką mięty i ćwiartką limonki.'],
+  tip:'Gałązkę mięty przed dekoracją uderz o dłoń. Zapach jest wtedy dużo mocniejszy.'},
+ {id:'hierbabuena',cat:'mieta',name:'Limonada miętowa po kolumbijsku',src:'Limonada de hierbabuena z kolumbijskich barów',time:'3 minuty',
+  ing:[[15,'mint',''],[30,'ml','świeżego soku z limonki'],[20,'ml','syropu cukrowego'],[150,'ml','zimnej wody'],[6,'ice','']],
+  steps:['Wrzuć wszystkie składniki do blendera albo Thermomixa.','Miksuj 30 sekund, aż limonada będzie jasnozielona i spieniona.','Przelej do szklanki przez sitko, jeśli nie lubisz drobinek mięty. Podawaj od razu, bo piana szybko opada.'],
+  tip:'Blenduj krótko. Długo miksowana mięta robi się gorzka i ciemnieje.'},
+ {id:'ogorek',cat:'mieta',name:'Ogórek, limonka i tonik',src:'Wytrawny cooler na upał',time:'3 minuty',
+  ing:[[60,'g','ogórka'],[20,'ml','świeżego soku z limonki'],[10,'ml','syropu cukrowego'],[5,'mint',''],[120,'ml','schłodzonego toniku'],[null,'','kostki lodu do pełna i wstążka ogórka do dekoracji']],
+  steps:['Pokrój ogórek w kostkę i rozgnieć go w szklance z syropem i sokiem z limonki.','Dodaj miętę i wypełnij szklankę lodem.','Dolej tonik i delikatnie zamieszaj.','Wsuń przy ściance długą wstążkę ogórka ściętą obieraczką.'],
+  tip:'Dla dzieci zamień tonik na wodę gazowaną. Chinina daje gorycz, której zwykle nie lubią.'},
+ {id:'smash',cat:'owocm',name:'Truskawka i bazylia',src:'Smash bez alkoholu',time:'4 minuty',
+  ing:[[70,'g','truskawek'],[5,'basil',''],[20,'ml','świeżego soku z cytryny'],[10,'ml','syropu cukrowego'],[100,'ml','mocno gazowanej wody'],[null,'','kruszony lód do pełna i listek bazylii do dekoracji']],
+  steps:['Rozgnieć truskawki z syropem i sokiem z cytryny w niskiej, szerokiej szklance.','Dodaj bazylię i dociśnij ją dwa razy muddlerem.','Zasyp kruszonym lodem, dolej wodę gazowaną i zamieszaj.','Udekoruj listkiem bazylii.'],
+  tip:'Szczypta świeżo mielonego pieprzu podbija smak truskawek.'},
+ {id:'jamaica',cat:'owocm',name:'Hibiskus z imbirem',src:'Agua de Jamaica z Meksyku i Karaibów',time:'10 minut i chłodzenie',
+  ing:[[4,'g','suszonego hibiskusa'],[120,'ml','wrzątku'],[15,'ml','syropu cukrowego albo miodu'],[15,'ml','świeżego soku z limonki'],[80,'ml','schłodzonego ginger ale'],[null,'','kostki lodu do pełna i plasterek limonki']],
+  steps:['Zalej hibiskus wrzątkiem i parz 8–10 minut. Przecedź, dosłódź i wystudź w lodówce.','Wypełnij szklankę lodem i wlej zimny napar razem z sokiem z limonki.','Dolej ginger ale i zamieszaj.','Udekoruj plasterkiem limonki.'],
+  tip:'Zrób od razu większą porcję naparu. W zamkniętej butelce w lodówce wytrzyma 4–5 dni.'}];
 var ZAKWASY=[
  {id:'zakwas',cat:'zakwas',name:'Zakwas buraczany',src:'Tradycyjna receptura, w duchu Zakwasowni',time:'5–7 dni',
   ing:[[500,'g','buraków'],[1000,'ml','przegotowanej, ostudzonej wody'],[18,'g','soli kamiennej niejodowanej'],[3,'clove',''],[2,'leaf',''],[null,'','kilka ziaren ziela angielskiego']],
@@ -4121,7 +4165,7 @@ var ZAKWASY=[
   tip:'Tepache zawiera odrobinę alkoholu, zwykle poniżej 2%. Im dłużej stoi, tym więcej.'}];
 
 var CATS={owoc:['Owocowy','sip'],bialko:['Białkowy','mid'],zielone:['Zielony','easy'],kofeina:['Z kofeiną','adv'],korzenne:['Korzenny','mid'],owocowe:['Owocowy','sip'],
-  swieze:['Świeży','easy'],sniad:['Śniadaniowy','easy'],own:['Mój','adv'],zakwas:['Zakwas','adv'],ocet:['Na occie','mid'],ferment:['Fermentowany','sip']};
+  swieze:['Świeży','easy'],sniad:['Śniadaniowy','easy'],own:['Mój','adv'],tropik:['Tropikalny','sip'],mieta:['Miętowy','easy'],owocm:['Owocowy','mid'],zakwas:['Zakwas','adv'],ocet:['Na occie','mid'],ferment:['Fermentowany','sip']};
 var TABS={
   shaki:{list:SHAKI,how:'blend',eq:true,unit:'Porcje',min:1,max:6,title:function(n){return 'Składniki na '+n+' '+pl(n,['porcję','porcje','porcji'])},
     by:'grp',filters:[['all','Wszystkie'],['klasyk','Klasyczne'],['bialko','Białkowe po treningu'],['sniadanie','Szybkie śniadanie'],['moje','Moje przepisy'],['fav','Ulubione']],
@@ -4135,6 +4179,9 @@ var TABS={
   shoty:{list:SHOTY,how:'shot',eq:true,hot:true,unit:'Liczba shotów',min:1,max:14,title:function(n){return 'Składniki na '+n+' '+pl(n,['shot','shoty','shotów'])+' po 60 ml'},
     filters:[['all','Wszystkie'],['swieze','Świeże'],['kofeina','Z kofeiną'],['fav','Ulubione']],
     note:function(){return 'Siedem shotów to zapas na tydzień. Świeże shoty wytrzymują w lodówce 3–5 dni, resztę zamroź w foremce do lodu.'}},
+  mocktaile:{list:MOCKTAILE,eq:false,unit:'Szklanki',min:1,max:8,title:function(n){return 'Składniki na '+n+' '+pl(n,['szklankę','szklanki','szklanek'])},
+    filters:[['all','Wszystkie'],['tropik','Tropikalne'],['mieta','Mięta i limonka'],['owocm','Owocowe'],['fav','Ulubione']],
+    note:function(){return 'Jedna szklanka to około 300 ml. Syrop cukrowy zrobisz sam: rozpuść cukier w gorącej wodzie w proporcji 1:1 i ostudź. Kruszony lód uzyskasz w Thermomixie albo tłukąc kostki w ściereczce.'}},
   zakwasy:{list:ZAKWASY,eq:false,unit:'Wielkość porcji',min:1,max:3,mult:true,title:function(n){return n>1?'Składniki (porcja × '+n+')':'Składniki'},
     filters:[['all','Wszystkie'],['zakwas','Zakwasy'],['ocet','Na occie'],['ferment','Inne'],['fav','Ulubione']],
     note:function(){return 'Słoje wyparz, a warzywa trzymaj pod powierzchnią płynu. Do zakwasów używaj soli bez jodu i antyzbrylaczy.'}}};
@@ -4264,8 +4311,8 @@ function renderTab(key){
     });
   }else e.list.append(cards(items));
 }
-['shaki','soki','shoty','zakwasy'].forEach(buildTab);
-App.extras.push(function(){['shaki','soki','shoty','zakwasy'].forEach(renderTab)});
+['shaki','soki','shoty','mocktaile','zakwasy'].forEach(buildTab);
+App.extras.push(function(){['shaki','soki','shoty','mocktaile','zakwasy'].forEach(renderTab)});
 
 /* ---------- wiedza ---------- */
 var GEAR=[['Blender','Do shake\'ów i smoothie. Zachowuje cały błonnik. Sok da się zrobić po dolaniu wody i przecedzeniu, ale wychodzi łagodniejszy.'],
@@ -4385,6 +4432,7 @@ var GENRES=[
   {id:'familijne',name:'Kino familijne',tag:'Śniadania',sub:'Szybkie śniadania dla całej rodziny'},
   {id:'przygoda',name:'Przygodowe',tag:'Soki',sub:'Soki: wyprawa po witaminy'},
   {id:'sensacja',name:'Sensacja',tag:'Shoty',sub:'Shoty: krótkie, ostre, bez dubli'},
+  {id:'wakacje',name:'Kino wakacyjne',tag:'Mocktaile',sub:'Mocktaile: lód, mięta i zachód słońca nad basenem'},
   {id:'klasyka',name:'Klasyka polskiego kina',tag:'Zakwasy',sub:'Zakwasy i fermenty: stare receptury w nowej kopii'},
   {id:'wlasne',name:'Nagrania własne',tag:'Twoje',sub:'Twoje przepisy nagrane na czystej kasecie'}];
 var GEN={};GENRES.forEach(function(g){GEN[g.id]=g});
@@ -4404,7 +4452,7 @@ var ART={
   shot:'<path class="dk-line" d="M50 6v10M30 12l5 9M70 12l-5 9"/><path class="dk" d="M32 34h36l-5 58H37z"/><path class="dk-liq" fill="{c}" d="M35 54h30l-3 35H38z"/>'};
 function svg(it){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(ART[it.art]||ART.shake).replace(/\{c\}/g,it.col||'#FFC400')+'</svg>'}
 var KCOL={jun:'#E3C56B',cb:'#B86A22',coffee:'#5A3418',mate:'#8FA33B',hib:'#C2185B',white:'#EAD9A0',mango:'#F5A623',ginger:'#EFD36A',hibf2:'#D81B60',lilikoi:'#F7C331',apple:'#E8B04A',rasp:'#D83A6A',pine:'#F4D03F',coco:'#F3F0E0',spritz:'#F0C36B'};
-var BCOL={owoc:'#FF8FB3',zielone:'#7BC043',kofeina:'#7A4A2B',bialko:'#C9A27A',sniad:'#F0D9A8',own:'#9AD0F5',korzenne:'#FF8A1F',owocowe:'#FF4F6D',swieze:'#FFC83D',zakwas:'#A3123F',ocet:'#D9A441',ferment:'#F2B632'};
+var BCOL={owoc:'#FF8FB3',zielone:'#7BC043',kofeina:'#7A4A2B',bialko:'#C9A27A',sniad:'#F0D9A8',own:'#9AD0F5',korzenne:'#FF8A1F',owocowe:'#FF4F6D',swieze:'#FFC83D',zakwas:'#A3123F',ocet:'#D9A441',ferment:'#F2B632',tropik:'#FF8A3D',mieta:'#9BD45A',owocm:'#E0245E'};
 var ZART={zakwas:'jar',zshot:'shot',kapusta:'shot',oxymel:'bottle',fire:'bottle',switchel:'jug',tepache:'jar'};
 
 /* ---------- katalog kaset ---------- */
@@ -4447,13 +4495,13 @@ function catalog(){
   }
   if(T)methods(T,'matcha','samuraj',{usucha:'2 minuty',koicha:'3 minuty',latte:'4 minuty',zimna:'1 minuta'},{usucha:'bowl',koicha:'bowl',latte:'tall',zimna:'tall'},{usucha:'#6BAA3A',koicha:'#3F7D1F',latte:'#A9CF8A',zimna:'#8CC152'},'usucha');
   if(B){
-    var GM={klasyk:'komedia',bialko:'sport',sniadanie:'familijne'},KG={soki:'przygoda',shoty:'sensacja',zakwasy:'klasyka'};
-    ['shaki','soki','shoty','zakwasy'].forEach(function(key){
+    var GM={klasyk:'komedia',bialko:'sport',sniadanie:'familijne'},KG={soki:'przygoda',shoty:'sensacja',mocktaile:'wakacje',zakwasy:'klasyka'};
+    ['shaki','soki','shoty','mocktaile','zakwasy'].forEach(function(key){
       B.tabs[key].list.concat(key==='shaki'?B.own():[]).forEach(function(r){
         var x=r.own;
         out.push({id:'b:'+key+':'+r.id,favId:key+':'+r.id,mod:'bar',genre:x?'wlasne':key==='shaki'?GM[r.grp]||'komedia':KG[key],title:r.name,
-          time:r.time||(key==='shoty'?'5 minut':'3 minuty'),src:r.src,art:key==='shaki'?'shake':key==='soki'?'juice':key==='shoty'?'shot':ZART[r.id]||'jar',
-          col:key==='shoty'&&r.cat==='kofeina'?'#6B3F1D':BCOL[r.cat]||'#FFC400',stick:x?'REC':r.prot?r.prot+' g':null,
+          time:r.time||(key==='shoty'?'5 minut':'3 minuty'),src:r.src,art:key==='shaki'?'shake':key==='soki'?'juice':key==='shoty'?'shot':key==='mocktaile'?'tall':ZART[r.id]||'jar',
+          col:key==='shoty'&&r.cat==='kofeina'?'#6B3F1D':BCOL[r.cat]||'#FFC400',stick:x?'REC':r.prot?r.prot+' g':key==='mocktaile'&&r.id==='magic'?'NEW':null,
           back:function(){var tech=[];if(r.prot)tech.push(['Białko','ok. '+r.prot+' g']);if(r.caf)tech.push(['Kofeina',r.caf.replace('ok. ','').replace(' kofeiny','')]);
             return {cast:x?x.ing:r.ing.map(B.line),script:B.steps(r,key),tech:tech,tip:x?x.note:r.tip}},
           play:function(){show('bar');B.play(key,r.id)}});
