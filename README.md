@@ -44,3 +44,9 @@ Kod: `supabase/functions/magiccafe-sync/index.ts`. Palarnia, która nie chce by�
 ## Shaki → Mocktaile
 Zakładka z drinkami bez alkoholu (lista `MOCKTAILE` w index.html, obok `SHAKI`, `SOKI`, `SHOTY`, `ZAKWASY`). Każdy przepis ma własne kroki,
 składniki przeliczają się na liczbę szklanek. Na półkach to gatunek „Kino wakacyjne” (`wakacje`). Pierwszy przepis: Magic Island z Pool Baru Sofitel Barú Cartagena.
+
+## Udostępnianie pojedynczego napoju
+Przycisk „Udostępnij” na każdej kasecie (i „Udostępnij ten napój” w przepisach baru) otwiera arkusz z kartą-obrazkiem 1080×1350
+rysowaną na canvasie (`makeCard`), linkiem `…/magiccafe/#kaseta=<id kasety>`, WhatsAppem i pobraniem PNG.
+Link otwiera aplikację od razu na tej kasecie (`window.__magic.link` łapany na starcie + `hashchange`). Własne przepisy nie mają linku – idzie obrazek i tekst.
+Mocktaile mają własne ilustracje (`look` w przepisie → `mockArt`): warstwy koloru, lód, mięta, dekoracja.

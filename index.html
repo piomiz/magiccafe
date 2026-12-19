@@ -435,6 +435,33 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
 .g-familijne{--ca:#FFC400;--cb:#23287A;--cbt:#fff;--ct:#15153A;--cp:repeating-conic-gradient(from 0deg at 50% 60%,#FFD84D 0 10deg,#FFC400 10deg 20deg)}
 .g-przygoda{--ca:#0F5A3A;--cb:#FFC400;--cbt:#15153A;--ct:#fff;--cp:linear-gradient(#F26A1B 0 22%,#F7A531 22% 44%,#1E7A4E 44% 100%)}
 .g-sensacja{--ca:#111;--cb:#FF2E63;--cbt:#fff;--ct:#fff;--cp:repeating-linear-gradient(0deg,transparent 0 1.4em,rgba(255,46,99,.45) 1.4em 1.5em),repeating-linear-gradient(90deg,transparent 0 1.4em,rgba(255,46,99,.45) 1.4em 1.5em),#111}
+.share-sheet{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,7,30,.93)}
+.share-box{width:min(94vw,410px);max-height:94vh;overflow:auto;background:#FFFDF0;color:#15153A;border:5px solid #0A0B2E;box-shadow:6px 6px 0 var(--hibiscus);padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.share-box .cap{font-family:var(--osd);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:#D6145F}
+.share-box h2{font-family:var(--display);font-size:1.5rem;line-height:1.05;text-transform:uppercase;margin:0}
+.share-card{display:block;width:min(100%,46vh);margin:0 auto;aspect-ratio:4/5;background:#0A0B2E;border:3px solid #0A0B2E}
+.share-msg{font-size:.85rem;color:#4B4A6B;margin:0;min-height:1em;word-break:break-word}
+.share-hint{font-size:.82rem;color:#4B4A6B;margin:0}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-btns .btn{min-height:44px;padding:8px 10px;text-align:center;justify-content:center}
+.share-btns .btn.play{background:var(--osd-yellow);color:#15153A;border-color:#0A0B2E;box-shadow:3px 3px 0 var(--hibiscus)}
+.share-btns a[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.share-box .btn.dark{background:#15153A;color:var(--osd-yellow);border-color:#15153A;box-shadow:none}
+.recipe.has-art summary{grid-template-columns:58px minmax(0,1fr) auto}
+.recipe.has-art summary .mk-thumb{grid-column:1;grid-row:1/3}
+.recipe.has-art summary h3,.recipe.has-art summary .meta{grid-column:2}
+.recipe.has-art summary .tags{grid-column:3}
+.mk-thumb{display:block;width:58px;height:58px;border-radius:14px;background:linear-gradient(165deg,#FFB03B,#FF5E8A 55%,#0B7C93);border:2px solid var(--ink);overflow:hidden}
+.mk-thumb svg{width:100%;height:100%;display:block}
+.mk-poster{position:relative;overflow:hidden;min-height:200px;border-radius:var(--r-lg,18px);border:2px solid var(--ink);background:linear-gradient(#FF9F3B 0 30%,#FF5E8A 30% 58%,#0B7C93 58% 100%);display:flex;align-items:flex-end;color:#fff;--ct:#fff}
+.recipe .body>.mk-poster{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:0}
+.mk-poster .mk-sun{position:absolute;right:calc(21% - 70px);top:14%;width:140px;height:140px;border-radius:50%;background:#FFE9A0;opacity:.9}
+.mk-poster .mk-art{position:absolute;right:4%;top:6%;bottom:2%;width:34%;max-width:210px;display:block}
+.mk-poster .mk-art svg{width:100%;height:100%;display:block;filter:drop-shadow(4px 5px 0 rgba(10,11,46,.35))}
+.mk-poster .mk-txt{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px;max-width:60%;text-shadow:0 2px 0 rgba(10,11,46,.45)}
+.mk-poster strong{font-family:var(--display);font-size:clamp(1.45rem,5.6vw,2.3rem);overflow-wrap:anywhere;line-height:1;text-transform:uppercase;font-weight:400}
+.mk-poster .mk-tag{align-self:flex-start;font-family:var(--osd,var(--body));font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:#0A0B2E;color:#FFC400;padding:1px 8px;text-shadow:none}
+.mk-poster .mk-src{font-size:.85rem;font-weight:600}
 .g-wakacje{--ca:#0B7C93;--cb:#FF4F7B;--cbt:#fff;--ct:#fff;--cp:radial-gradient(circle at 50% 44%,#FFE08A 0 16%,transparent 17%),linear-gradient(#FF9F3B 0 24%,#FF5E8A 24% 44%,#0B7C93 44% 100%)}
 .g-klasyka{--ca:#5A1A31;--cb:#E8D8A8;--cbt:#3A0F1F;--ct:#F7EBD0;--cp:repeating-linear-gradient(90deg,#3A0F1F 0 .5em,transparent .5em 1.5em) 0 0/100% .9em no-repeat,repeating-linear-gradient(90deg,#3A0F1F 0 .5em,transparent .5em 1.5em) 0 100%/100% .9em no-repeat,#8A2B4B}
 .g-wlasne{--ca:#F2F2EC;--cb:#15153A;--cbt:#fff;--ct:#15153A;--cp:linear-gradient(#E4002B 0 8%,#FF7A00 8% 16%,#FFC400 16% 24%,#0D8F6F 24% 32%,#2456C8 32% 40%,#F2F2EC 40% 100%)}
@@ -1322,12 +1349,13 @@ input[type=text],input[type=number],input[type=date],select,textarea{border:2px 
 </div>
 <dialog class="case-dlg" id="case" aria-labelledby="case-title"><div class="case-wrap">
   <div class="case" id="case-box"><div class="face front" id="case-front"></div><div class="face back" id="case-back"></div></div>
-  <div class="case-bar"><button class="btn dark" type="button" id="case-flip">Przepis</button><button class="btn dark" type="button" id="case-fav" aria-pressed="false">☆ Na kartę</button><button class="btn play" type="button" id="case-play">▶ Odtwórz</button><button class="btn dark" type="button" id="case-close">Odłóż</button></div>
+  <div class="case-bar"><button class="btn dark" type="button" id="case-flip">Przepis</button><button class="btn dark" type="button" id="case-fav" aria-pressed="false">☆ Na kartę</button><button class="btn play" type="button" id="case-play">▶ Odtwórz</button><button class="btn dark" type="button" id="case-share">Udostępnij</button><button class="btn dark" type="button" id="case-close">Odłóż</button></div>
   <input type="file" id="case-file" accept="image/*" aria-label="Zdjęcie na okładkę" hidden>
 </div></dialog>
 <dialog class="prof-dlg" id="prof-dlg" aria-labelledby="prof-title"><div class="prof-box" id="prof-box"></div></dialog>
 <script>
 window.__magic={};
+try{window.__magic.link=decodeURIComponent(((location.hash||'').match(/^#kaseta=(.+)$/)||[])[1]||'')}catch(e){window.__magic.link=''}
 /* ---------- Magic Cafe: silnik wiedzy i oceny zdjęć (Supabase) ----------
    W artefakcie Claude działa window.claude.use('sample'). Na stronie publicznej
    (GitHub Pages) ten sam interfejs obsługuje poniższy adapter, który woła
@@ -4102,35 +4130,35 @@ var SHOTY=[
   steps:['Zalej yerbę wodą i parz 5 minut.','Przecedź, dodaj sok z cytryny, imbir i miód.','Ostudź. W lodówce wytrzyma 2 dni.'],
   tip:'Wrzątek robi z yerby gorzki napar. Trzymaj się 70–80 °C.'}];
 var MOCKTAILE=[
- {id:'magic',cat:'tropik',name:'Magic Island',src:'Pool Bar, Sofitel Barú Cartagena',time:'5 minut',
+ {id:'magic',look:{c:['#D81E4A','#FF5A2B','#FFB52E','#FFE49A'],g:'lime',mint:1,ice:1},cat:'tropik',name:'Magic Island',src:'Pool Bar, Sofitel Barú Cartagena',time:'5 minut',
   ing:[[60,'g','truskawek (3–4 sztuki na szklankę)'],[50,'ml','pulpy z marakui, świeżej z pestkami albo przecieru'],[20,'ml','świeżego soku z limonki'],[8,'mint',''],[10,'ml','syropu cukrowego, jeśli owoce są kwaśne'],[90,'ml','schłodzonego ginger ale'],[null,'','kruszony lód do pełna i plasterek limonki na rant']],
   steps:['Zblenduj albo dokładnie rozgnieć truskawki z syropem cukrowym i wlej je na dno wysokiej szklanki. To czerwona warstwa na dole.','Połóż na truskawkach miętę, wlej sok z limonki i lekko dociśnij muddlerem albo końcem wałka. Mięta ma puścić aromat, a nie porwać się na strzępy.','Zasyp szklankę prawie do pełna kruszonym lodem i wlej na lód pulpę z marakui. Zatrzyma się wyżej i da pomarańczowe przejście.','Powoli dolej ginger ale. Raz albo dwa unieś składniki łyżką od spodu, żeby warstwy zostały widoczne.','Zatknij plasterek limonki na rancie i podawaj ze słomką.'],
   tip:'Bez świeżej marakui użyj przecieru ze słoika albo mrożonej pulpy. W wersji dla dorosłych dodaj 40–50 ml białego rumu razem z marakują.'},
- {id:'coco',cat:'tropik',name:'Limonada de coco',src:'Klasyk z Cartageny i karaibskiego wybrzeża Kolumbii',time:'3 minuty',
+ {id:'coco',look:{c:['#F2EEDC','#FFFFFF'],g:'lime',foam:1},cat:'tropik',name:'Limonada de coco',src:'Klasyk z Cartageny i karaibskiego wybrzeża Kolumbii',time:'3 minuty',
   ing:[[100,'ml','gęstego mleczka kokosowego'],[30,'ml','świeżego soku z limonki'],[20,'ml','syropu cukrowego'],[50,'ml','zimnej wody'],[8,'ice','']],
   steps:['Wstrząśnij puszką mleczka kokosowego, żeby tłuszcz połączył się z wodą.','Wrzuć wszystko do blendera albo Thermomixa i miksuj 30–40 sekund, aż lód zmieni się w gęsty, biały śnieg.','Spróbuj. Ma być wyraźnie kwaśna i słodka jednocześnie, więc w razie potrzeby dodaj limonki albo syropu.','Przelej do schłodzonej szklanki i zetrzyj na wierzch odrobinę skórki z limonki.'],
   tip:'W Kolumbii robi się ją na słodzonym kremie kokosowym. Z nim pomiń syrop cukrowy.'},
- {id:'pinafizz',cat:'tropik',name:'Ananas, imbir i mięta',src:'Tropikalny fizz na ginger ale',time:'3 minuty',
+ {id:'pinafizz',look:{c:['#FFB81C','#FFD95A','#FFF1B8'],g:'pine',mint:1,ice:1},cat:'tropik',name:'Ananas, imbir i mięta',src:'Tropikalny fizz na ginger ale',time:'3 minuty',
   ing:[[90,'ml','soku z ananasa, najlepiej świeżo wyciśniętego'],[15,'ml','świeżego soku z limonki'],[6,'mint',''],[100,'ml','schłodzonego ginger ale'],[null,'','kruszony lód do pełna i trójkąt ananasa do dekoracji']],
   steps:['Rozetrzyj miętę w dłoniach i wrzuć ją do wysokiej szklanki.','Zasyp szklankę kruszonym lodem, wlej sok z ananasa i sok z limonki.','Dolej ginger ale i raz zamieszaj od spodu.','Udekoruj trójkątem ananasa.'],
   tip:'Ostrzejszą wersję da piwo imbirowe (ginger beer) zamiast ginger ale albo cienki plasterek świeżego imbiru w szklance.'},
- {id:'mojito',cat:'mieta',name:'Mojito bez alkoholu',src:'Kubański klasyk w wersji virgin',time:'3 minuty',
+ {id:'mojito',look:{c:['#A9DC84','#D9F2C4','#F2FBEA'],g:'lime',mint:1,ice:1},cat:'mieta',name:'Mojito bez alkoholu',src:'Kubański klasyk w wersji virgin',time:'3 minuty',
   ing:[[10,'mint',''],[25,'ml','świeżego soku z limonki'],[15,'ml','syropu cukrowego'],[120,'ml','mocno gazowanej wody'],[null,'','kruszony lód do pełna, ćwiartka limonki i gałązka mięty']],
   steps:['Wrzuć miętę do wysokiej szklanki, wlej sok z limonki i syrop. Lekko dociśnij muddlerem.','Zasyp szklankę kruszonym lodem i dolej wodę gazowaną.','Zamieszaj od spodu długą łyżką, żeby mięta rozeszła się po całej szklance.','Udekoruj gałązką mięty i ćwiartką limonki.'],
   tip:'Gałązkę mięty przed dekoracją uderz o dłoń. Zapach jest wtedy dużo mocniejszy.'},
- {id:'hierbabuena',cat:'mieta',name:'Limonada miętowa po kolumbijsku',src:'Limonada de hierbabuena z kolumbijskich barów',time:'3 minuty',
+ {id:'hierbabuena',look:{c:['#6DB83F','#A5DB6C'],foam:1,mint:1},cat:'mieta',name:'Limonada miętowa po kolumbijsku',src:'Limonada de hierbabuena z kolumbijskich barów',time:'3 minuty',
   ing:[[15,'mint',''],[30,'ml','świeżego soku z limonki'],[20,'ml','syropu cukrowego'],[150,'ml','zimnej wody'],[6,'ice','']],
   steps:['Wrzuć wszystkie składniki do blendera albo Thermomixa.','Miksuj 30 sekund, aż limonada będzie jasnozielona i spieniona.','Przelej do szklanki przez sitko, jeśli nie lubisz drobinek mięty. Podawaj od razu, bo piana szybko opada.'],
   tip:'Blenduj krótko. Długo miksowana mięta robi się gorzka i ciemnieje.'},
- {id:'ogorek',cat:'mieta',name:'Ogórek, limonka i tonik',src:'Wytrawny cooler na upał',time:'3 minuty',
+ {id:'ogorek',look:{c:['#BFE3A0','#E6F5D6'],g:'cuc',mint:1,ice:1},cat:'mieta',name:'Ogórek, limonka i tonik',src:'Wytrawny cooler na upał',time:'3 minuty',
   ing:[[60,'g','ogórka'],[20,'ml','świeżego soku z limonki'],[10,'ml','syropu cukrowego'],[5,'mint',''],[120,'ml','schłodzonego toniku'],[null,'','kostki lodu do pełna i wstążka ogórka do dekoracji']],
   steps:['Pokrój ogórek w kostkę i rozgnieć go w szklance z syropem i sokiem z limonki.','Dodaj miętę i wypełnij szklankę lodem.','Dolej tonik i delikatnie zamieszaj.','Wsuń przy ściance długą wstążkę ogórka ściętą obieraczką.'],
   tip:'Dla dzieci zamień tonik na wodę gazowaną. Chinina daje gorycz, której zwykle nie lubią.'},
- {id:'smash',cat:'owocm',name:'Truskawka i bazylia',src:'Smash bez alkoholu',time:'4 minuty',
+ {id:'smash',look:{c:['#D81E4A','#FF6F8E','#FFC9D3'],g:'basil',ice:1,low:1},cat:'owocm',name:'Truskawka i bazylia',src:'Smash bez alkoholu',time:'4 minuty',
   ing:[[70,'g','truskawek'],[5,'basil',''],[20,'ml','świeżego soku z cytryny'],[10,'ml','syropu cukrowego'],[100,'ml','mocno gazowanej wody'],[null,'','kruszony lód do pełna i listek bazylii do dekoracji']],
   steps:['Rozgnieć truskawki z syropem i sokiem z cytryny w niskiej, szerokiej szklance.','Dodaj bazylię i dociśnij ją dwa razy muddlerem.','Zasyp kruszonym lodem, dolej wodę gazowaną i zamieszaj.','Udekoruj listkiem bazylii.'],
   tip:'Szczypta świeżo mielonego pieprzu podbija smak truskawek.'},
- {id:'jamaica',cat:'owocm',name:'Hibiskus z imbirem',src:'Agua de Jamaica z Meksyku i Karaibów',time:'10 minut i chłodzenie',
+ {id:'jamaica',look:{c:['#7D0C3C','#C2185B','#EC5F90'],g:'lime',ice:1},cat:'owocm',name:'Hibiskus z imbirem',src:'Agua de Jamaica z Meksyku i Karaibów',time:'10 minut i chłodzenie',
   ing:[[4,'g','suszonego hibiskusa'],[120,'ml','wrzątku'],[15,'ml','syropu cukrowego albo miodu'],[15,'ml','świeżego soku z limonki'],[80,'ml','schłodzonego ginger ale'],[null,'','kostki lodu do pełna i plasterek limonki']],
   steps:['Zalej hibiskus wrzątkiem i parz 8–10 minut. Przecedź, dosłódź i wystudź w lodówce.','Wypełnij szklankę lodem i wlej zimny napar razem z sokiem z limonki.','Dolej ginger ale i zamieszaj.','Udekoruj plasterkiem limonki.'],
   tip:'Zrób od razu większą porcję naparu. W zamkniętej butelce w lodówce wytrzyma 4–5 dni.'}];
@@ -4195,6 +4223,28 @@ function stepsFor(r,T,eq,n){
   if(eq==='w')return ['Umyj warzywa i owoce i pokrój je na kawałki pasujące do wlotu.','Wyciskaj na przemian miękkie i twarde składniki. Liście zwiń i przepchnij twardym kawałkiem.',r.after||null,r.ing.some(function(it){return it[0]==null||it[1]==='tsp'})?'Przyprawy, oliwę i miód wmieszaj do gotowego soku.':null,end];
   return ['Pokrój składniki i włóż je do '+(eq==='t'?'naczynia miksującego':'blendera')+'. Dolej '+nf(water,0)+' ml zimnej wody.',eq==='t'?'Miksuj 1 minutę na obrotach 10.':'Blenduj minutę na najwyższych obrotach.','Przecedź przez gęste sitko albo woreczek do mleka roślinnego i dociśnij miąższ.',r.after||null,end];
 }
+
+/* ---------- ilustracje mocktaili: szklanka z warstwami, lodem i dekoracją ---------- */
+var mockN=0;
+function mockArt(L){
+  var id='mkg'+(++mockN),low=!!L.low,c=L.c,o='',i;
+  var body=low?'M24 38h52l-5 54H29z':'M29 18h42l-6 74H35z',liq=low?'M27 49h46l-3.8 40H30.8z':'M32 31h36l-4.8 58H36.8z',T=low?49:31,R=low?38:18;
+  o+='<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="0" y2="0">';
+  for(i=0;i<c.length;i++)o+='<stop offset="'+(c.length===1?0:Math.round(i/(c.length-1)*100))+'%" stop-color="'+c[i]+'"/>';
+  o+='</linearGradient></defs>';
+  if(!low)o+='<path d="M66 3L57 '+(T+16)+'" stroke="#FF4F7B" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+  o+='<path class="dk" d="'+body+'"/><path d="'+liq+'" fill="url(#'+id+')"/>';
+  if(L.g==='cuc')o+='<path d="M41 '+(T+5)+'c11 9-9 17 2 27s-7 15 3 23" stroke="#4F9E33" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>';
+  if(L.ice)o+='<g fill="#fff" opacity=".55"><rect x="38" y="'+(T+6)+'" width="11" height="11" rx="2" transform="rotate(14 43 '+(T+11)+')"/><rect x="52" y="'+(T+13)+'" width="11" height="11" rx="2" transform="rotate(-12 57 '+(T+18)+')"/>'+(low?'':'<rect x="41" y="'+(T+27)+'" width="10" height="10" rx="2" transform="rotate(-8 46 '+(T+32)+')"/>')+'</g>';
+  if(L.foam)o+='<ellipse cx="50" cy="'+T+'" rx="'+(low?23:18)+'" ry="4.5" fill="#fff"/><circle cx="43" cy="'+(T-2)+'" r="3" fill="#fff"/><circle cx="56" cy="'+(T-2.5)+'" r="3.6" fill="#fff"/>';
+  if(L.mint)o+='<g fill="#2FA455" stroke="#17703A" stroke-width="1"><ellipse cx="42" cy="'+(T-3)+'" rx="6.5" ry="3.4" transform="rotate(-32 42 '+(T-3)+')"/><ellipse cx="50" cy="'+(T-6)+'" rx="6.5" ry="3.4" transform="rotate(-82 50 '+(T-6)+')"/><ellipse cx="57" cy="'+(T-2)+'" rx="6" ry="3.2" transform="rotate(28 57 '+(T-2)+')"/></g>';
+  if(L.g==='basil')o+='<g fill="#2F8F3F" stroke="#17602A" stroke-width="1"><path d="M44 '+(T-1)+'c-8-6-7-14 1-17c6 5 6 12-1 17z"/><path d="M52 '+T+'c2-9 9-13 16-9c-1 8-8 11-16 9z"/></g>';
+  if(L.g==='lime'||L.g==='cuc'){var gx=low?73:70,gy=R+2,st=L.g==='lime'?'#5FA728':'#3F8F2B',fl=L.g==='lime'?'#DDF39A':'#E4F5CC';
+    o+='<circle cx="'+gx+'" cy="'+gy+'" r="10" fill="'+fl+'" stroke="'+st+'" stroke-width="2.6"/><g stroke="'+st+'" stroke-width="1.3" opacity=".8"><path d="M'+gx+' '+(gy-7)+'v14M'+(gx-7)+' '+gy+'h14M'+(gx-5)+' '+(gy-5)+'l10 10M'+(gx+5)+' '+(gy-5)+'l-10 10"/></g>'}
+  if(L.g==='pine')o+='<path d="M63 '+(R+6)+'l19-12l1 16z" fill="#FFD23F" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><path d="M82 '+(R-6)+'l5-6l-1 8l6-3l-5 7z" fill="#2FA455"/>';
+  return o;
+}
+function mockSvg(L){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+mockArt(L)+'</svg>'}
 
 /* ---------- widoki z przepisami ---------- */
 var open={},editing=null,confirmDel=null;
@@ -4277,13 +4327,20 @@ function card(key,r,T,eq,n,hk){
       h('div',{class:'row wide'},h('button',{class:'btn ghost small',type:'button',text:'Edytuj',onclick:function(){editOwn(x)}}),
         h('button',{class:'btn ghost small',type:'button',text:'Usuń',onclick:function(){confirmDel=x.id;renderTab(key)}}));
   }
-  var d=h('details',{class:'recipe',id:key+'-'+r.id,open:!!open[key+r.id]},
-    h('summary',null,h('h3',{text:r.name}),h('span',{class:'meta',text:[r.src,r.time,r.prot?'ok. '+r.prot+' g białka':null,r.caf].filter(Boolean).join(' · ')}),
+  var thumb=null,poster=null;
+  if(r.look){
+    thumb=h('span',{class:'mk-thumb','aria-hidden':'true'});thumb.innerHTML=mockSvg(r.look);
+    var pa=h('span',{class:'mk-art','aria-hidden':'true'});pa.innerHTML=mockSvg(r.look);
+    poster=h('div',{class:'mk-poster wide'},h('div',{class:'mk-sun','aria-hidden':'true'}),h('div',{class:'mk-txt'},h('span',{class:'mk-tag',text:c[0]+' · '+(r.time||'')}),h('strong',{text:r.name}),h('span',{class:'mk-src',text:r.src})),pa);
+  }
+  var shareRow=h('div',{class:'row wide'},h('button',{class:'btn ghost small',type:'button',text:'Udostępnij ten napój',onclick:function(){if(window.MC_SHARE)window.MC_SHARE('b:'+key+':'+r.id)}}));
+  var d=h('details',{class:'recipe'+(r.look?' has-art':''),id:key+'-'+r.id,open:!!open[key+r.id]},
+    h('summary',null,thumb,h('h3',{text:r.name}),h('span',{class:'meta',text:[r.src,r.time,r.prot?'ok. '+r.prot+' g białka':null,r.caf].filter(Boolean).join(' · ')}),
       h('span',{class:'tags',style:'flex-direction:row;align-items:center'},h('span',{class:'pill '+c[1],text:c[0]}),star)),
-    h('div',{class:'body'},
+    h('div',{class:'body'},poster,
       h('div',null,h('p',{class:'eyebrow',text:T.title(n)}),h('ul',{class:'list'},ings.map(function(t){return h('li',{text:t})}))),
       h('div',null,h('p',{class:'eyebrow',text:'Wykonanie'}),h('ol',{class:'list steps-list'},steps.filter(Boolean).map(function(t){return h('li',{text:t})}))),
-      tip?h('div',{class:'note cool wide',text:tip}):null,tools));
+      tip?h('div',{class:'note cool wide',text:tip}):null,shareRow,tools));
   d.addEventListener('toggle',function(){open[key+r.id]=d.open});
   return d;
 }
@@ -4350,7 +4407,7 @@ App.extras.push(function(){
   list($('#rules'),RULES);list($('#cautions'),CAUTIONS);faqList($('#faq'),FAQ);factGrid($('#facts'),FACTS);
   var w=$('#weights');WEIGHTS.forEach(function(x){w.append(h('dt',{text:x[0]}),h('dd',{text:x[1]}))});
 });
-if(window.__magic)window.__magic.bar={tabs:TABS,line:function(it){return ing(it,1,1)},steps:function(r,key){var eq=App.state.eq;if(key==='shaki'&&eq==='w')eq='b';return (r.own?stepsFor({},TABS.shaki,eq,1):stepsFor(r,TABS[key],eq,1)).filter(Boolean)},own:ownList,isFav:isFav,toggleFav:function(id){toggleFav(id);renderAll()},play:function(key,id){App.state[key].f='all';open[key+id]=true;go(key);renderTab(key);var el=$('#'+key+'-'+id);if(el)el.scrollIntoView({block:'start'})}};
+if(window.__magic)window.__magic.bar={tabs:TABS,mockArt:mockArt,line:function(it){return ing(it,1,1)},steps:function(r,key){var eq=App.state.eq;if(key==='shaki'&&eq==='w')eq='b';return (r.own?stepsFor({},TABS.shaki,eq,1):stepsFor(r,TABS[key],eq,1)).filter(Boolean)},own:ownList,isFav:isFav,toggleFav:function(id){toggleFav(id);renderAll()},play:function(key,id){App.state[key].f='all';open[key+id]=true;go(key);renderTab(key);var el=$('#'+key+'-'+id);if(el)el.scrollIntoView({block:'start'})}};
 start();
 sync('bar');
 })();
@@ -4450,7 +4507,8 @@ var ART={
   shake:'<path class="dk-line" d="M60 4l-7 26"/><path class="dk" d="M24 26h52l-6 66H30z"/><path class="dk-liq" fill="{c}" d="M27 40h46l-5 49H32z"/><ellipse class="dk-white" cx="50" cy="38" rx="23" ry="6" opacity=".9"/>',
   juice:'<path class="dk" d="M26 22h48l-5 70H31z"/><path class="dk-liq" fill="{c}" d="M29 36h42l-4 53H33z"/><circle class="dk" cx="74" cy="22" r="12"/><path class="dk-line" d="M74 10v24M62 22h24"/>',
   shot:'<path class="dk-line" d="M50 6v10M30 12l5 9M70 12l-5 9"/><path class="dk" d="M32 34h36l-5 58H37z"/><path class="dk-liq" fill="{c}" d="M35 54h30l-3 35H38z"/>'};
-function svg(it){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(ART[it.art]||ART.shake).replace(/\{c\}/g,it.col||'#FFC400')+'</svg>'}
+function artInner(it){return it.look&&M.bar&&M.bar.mockArt?M.bar.mockArt(it.look):(ART[it.art]||ART.shake).replace(/\{c\}/g,it.col||'#FFC400')}
+function svg(it){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+artInner(it)+'</svg>'}
 var KCOL={jun:'#E3C56B',cb:'#B86A22',coffee:'#5A3418',mate:'#8FA33B',hib:'#C2185B',white:'#EAD9A0',mango:'#F5A623',ginger:'#EFD36A',hibf2:'#D81B60',lilikoi:'#F7C331',apple:'#E8B04A',rasp:'#D83A6A',pine:'#F4D03F',coco:'#F3F0E0',spritz:'#F0C36B'};
 var BCOL={owoc:'#FF8FB3',zielone:'#7BC043',kofeina:'#7A4A2B',bialko:'#C9A27A',sniad:'#F0D9A8',own:'#9AD0F5',korzenne:'#FF8A1F',owocowe:'#FF4F6D',swieze:'#FFC83D',zakwas:'#A3123F',ocet:'#D9A441',ferment:'#F2B632',tropik:'#FF8A3D',mieta:'#9BD45A',owocm:'#E0245E'};
 var ZART={zakwas:'jar',zshot:'shot',kapusta:'shot',oxymel:'bottle',fire:'bottle',switchel:'jug',tepache:'jar'};
@@ -4499,7 +4557,7 @@ function catalog(){
     ['shaki','soki','shoty','mocktaile','zakwasy'].forEach(function(key){
       B.tabs[key].list.concat(key==='shaki'?B.own():[]).forEach(function(r){
         var x=r.own;
-        out.push({id:'b:'+key+':'+r.id,favId:key+':'+r.id,mod:'bar',genre:x?'wlasne':key==='shaki'?GM[r.grp]||'komedia':KG[key],title:r.name,
+        out.push({id:'b:'+key+':'+r.id,favId:key+':'+r.id,mod:'bar',look:r.look,genre:x?'wlasne':key==='shaki'?GM[r.grp]||'komedia':KG[key],title:r.name,
           time:r.time||(key==='shoty'?'5 minut':'3 minuty'),src:r.src,art:key==='shaki'?'shake':key==='soki'?'juice':key==='shoty'?'shot':key==='mocktaile'?'tall':ZART[r.id]||'jar',
           col:key==='shoty'&&r.cat==='kofeina'?'#6B3F1D':BCOL[r.cat]||'#FFC400',stick:x?'REC':r.prot?r.prot+' g':key==='mocktaile'&&r.id==='magic'?'NEW':null,
           back:function(){var tech=[];if(r.prot)tech.push(['Białko','ok. '+r.prot+' g']);if(r.caf)tech.push(['Kofeina',r.caf.replace('ok. ','').replace(' kofeiny','')]);
@@ -4591,13 +4649,110 @@ function openCase(it){
   if(reduce){box.classList.add('flipped');paintBar()}
   else flipTimer=setTimeout(function(){box.classList.add('flipped');paintBar()},520);
 }
-function closeCase(){clearTimeout(flipTimer);if(dlg.close&&dlg.open)dlg.close();else dlg.removeAttribute('open');cur=null}
+function closeCase(){closeShare();clearTimeout(flipTimer);if(dlg.close&&dlg.open)dlg.close();else dlg.removeAttribute('open');cur=null}
 $('#case-flip').addEventListener('click',function(){clearTimeout(flipTimer);box.classList.toggle('flipped');paintBar()});
 $('#case-fav').addEventListener('click',function(){if(!cur)return;toggleFav(cur);paintFront();paintBar();renderStore()});
 $('#case-play').addEventListener('click',function(){var it=cur;closeCase();if(it)it.play()});
 $('#case-close').addEventListener('click',closeCase);
 dlg.addEventListener('click',function(ev){if(ev.target===dlg)closeCase()});
 dlg.addEventListener('close',function(){cur=null});
+
+/* ---------- udostępnianie pojedynczej kasety: link prosto do napoju i karta-obrazek ---------- */
+var APP_URL='https://piomiz.github.io/magiccafe/',sheet=null,cardUrl=null;
+var CARDBG={sf:['#5B2A86','#0E0F3D'],akcja:['#FF7A00','#B3151B'],samuraj:['#D7262E','#7A0C14'],komedia:['#12A7A1','#0B5F6B'],sport:['#1F4FD8','#E11D2E'],familijne:['#F29E0B','#E3306B'],
+  przygoda:['#F26A1B','#1E7A4E'],sensacja:['#FF2E63','#111111'],wakacje:['#FF9F3B','#FF5E8A','#0B7C93'],klasyka:['#8A2B4B','#3A0F1F'],wlasne:['#2456C8','#0D8F6F']};
+function linkFor(it){return it.genre==='wlasne'?APP_URL:APP_URL+'#kaseta='+it.id}
+function shareText(it){var b=it.back()||{},cast=(b.cast||[]).slice(0,12);return it.title+' – przepis z Magic Cafe.'+(cast.length?'\nSkładniki: '+cast.join(', ')+'.':'')}
+function wrapText(ctx,t,maxW){var words=String(t).split(/\s+/),lines=[],cur='';words.forEach(function(w){var n=cur?cur+' '+w:w;if(ctx.measureText(n).width>maxW&&cur){lines.push(cur);cur=w}else cur=n});if(cur)lines.push(cur);return lines}
+function loadImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=src})}
+function makeCard(it){
+  var W=1080,H=1350,cv=D.createElement('canvas'),x=cv.getContext('2d'),b=it.back()||{},g=GEN[it.genre],bg=CARDBG[it.genre]||CARDBG.wakacje;
+  cv.width=W;cv.height=H;
+  var ph=photoUrl(it.id);
+  var art='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="640" height="640"><style>.dk{stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:rgba(255,255,255,.3)}.dk-line{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}.dk-liq{stroke:none}.dk-white{fill:#fff;stroke:none}</style>'+artInner(it)+'</svg>');
+  var fonts=D.fonts&&D.fonts.load?Promise.all([D.fonts.load('100px Anton'),D.fonts.load('40px VT323'),D.fonts.load('600 34px Archivo')]).catch(function(){}):Promise.resolve();
+  return fonts.then(function(){return loadImg(ph||art)}).then(function(im){return im||!ph?im:loadImg(art).then(function(a){ph=null;return a})}).then(function(im){
+    var DISP='Anton,Impact,"Arial Narrow",sans-serif',OSD='VT323,"Courier New",monospace',BODY='Archivo,"Helvetica Neue",Arial,sans-serif',i,y;
+    x.fillStyle='#0A0B2E';x.fillRect(0,0,W,H);
+    ['#E4002B','#FF7A00','#FFC400','#0D8F6F','#2456C8'].forEach(function(c,k){x.fillStyle=c;x.fillRect(0,k*5,W,5)});
+    x.textBaseline='alphabetic';
+    x.fillStyle='#FFC400';x.font='64px '+DISP;x.fillText('MAGIC CAFE',60,112);
+    x.font='40px '+OSD;var tag=(g.name+' · '+g.tag).toUpperCase(),tw=x.measureText(tag).width;if(tw>600){tag=g.tag.toUpperCase();tw=x.measureText(tag).width}
+    x.fillStyle='#D6145F';x.fillRect(W-60-tw-28,64,tw+28,56);x.fillStyle='#fff';x.fillText(tag,W-60-tw-14,104);
+    /* kadr z napojem */
+    var ax=60,ay=150,aw=960,ah=480;
+    x.fillStyle='#D6145F';x.fillRect(ax+12,ay+12,aw,ah);
+    var gr=x.createLinearGradient(0,ay,0,ay+ah);bg.forEach(function(c,k){gr.addColorStop(bg.length===1?0:k/(bg.length-1),c)});
+    x.fillStyle=gr;x.fillRect(ax,ay,aw,ah);
+    if(im&&ph){var s=Math.max(aw/im.width,ah/im.height),iw=im.width*s,ih=im.height*s;x.save();x.beginPath();x.rect(ax,ay,aw,ah);x.clip();x.drawImage(im,ax+(aw-iw)/2,ay+(ah-ih)/2,iw,ih);x.restore()}
+    else{
+      x.fillStyle='rgba(255,236,160,.9)';x.beginPath();x.arc(ax+aw/2,ay+ah*.5,150,0,Math.PI*2);x.fill();
+      x.fillStyle='rgba(10,11,46,.10)';for(i=0;i<ah;i+=8)x.fillRect(ax,ay+i,aw,3);
+      if(im)x.drawImage(im,ax+(aw-450)/2,ay+(ah-450)/2+6,450,450);
+    }
+    x.lineWidth=8;x.strokeStyle='#fff';x.strokeRect(ax,ay,aw,ah);
+    x.font='44px '+OSD;x.fillStyle='#fff';x.fillText('▶ PLAY',ax+24,ay+56);
+    if(it.time){var tt=String(it.time).toUpperCase(),t2=x.measureText(tt).width;x.fillStyle='rgba(10,11,46,.75)';x.fillRect(ax+aw-t2-44,ay+ah-70,t2+28,50);x.fillStyle='#FFC400';x.fillText(tt,ax+aw-t2-30,ay+ah-33)}
+    /* tytuł */
+    var title=it.title.toUpperCase(),fs=118,lines;
+    do{x.font=fs+'px '+DISP;lines=wrapText(x,title,960);fs-=8}while(lines.length>2&&fs>56);
+    fs+=8;lines=lines.slice(0,2);y=ay+ah+48+fs;
+    x.fillStyle='#fff';lines.forEach(function(l){x.fillText(l,60,y);y+=fs*1.08});
+    y+=-fs*1.08+54;
+    x.font='40px '+OSD;x.fillStyle='#FFC400';
+    var meta=('Reżyseria: '+(it.src||'Magic Cafe')).toUpperCase();if(x.measureText(meta).width>960){while(x.measureText(meta+'…').width>960&&meta.length>10)meta=meta.slice(0,-1);meta=meta.replace(/[\s,]+$/,'')+'…'}
+    x.fillText(meta,60,y);y+=28;
+    x.fillStyle='rgba(255,255,255,.25)';x.fillRect(60,y,960,3);y+=52;
+    /* składniki */
+    var cast=b.cast||[],maxY=H-112,lh=41,cut=false;
+    x.font='600 31px '+BODY;
+    for(i=0;i<cast.length&&!cut;i++){
+      var ls=wrapText(x,cast[i],900);
+      if(y+ls.length*lh>maxY){cut=true;break}
+      x.fillStyle='#FF7AA5';x.fillRect(64,y-19,13,13);x.fillStyle='#fff';
+      ls.forEach(function(l){x.fillText(l,100,y);y+=lh});y+=4;
+    }
+    if(cut){x.fillStyle='#C9CBF5';x.fillText('…reszta i wykonanie w aplikacji',100,Math.min(y,maxY))}
+    /* stopka */
+    x.fillStyle='#FFC400';x.fillRect(0,H-84,W,84);x.fillStyle='#0A0B2E';x.font='44px '+OSD;
+    x.fillText('▶ PIOMIZ.GITHUB.IO/MAGICCAFE',60,H-30);
+    x.font='40px '+DISP;var v='VHS',vw=x.measureText(v).width;x.fillRect(W-60-vw-24,H-70,vw+24,54);x.fillStyle='#FFC400';x.fillText(v,W-60-vw-12,H-28);
+    return new Promise(function(res){cv.toBlob(function(bl){res(bl)},'image/png')});
+  });
+}
+function closeShare(){if(sheet){sheet.remove();sheet=null}if(cardUrl){URL.revokeObjectURL(cardUrl);cardUrl=null}}
+function openShare(it){
+  closeShare();
+  var link=linkFor(it),text=shareText(it),file=null,own=it.genre==='wlasne';
+  var img=h('img',{class:'share-card',alt:'Karta napoju: '+it.title}),msg=h('p',{class:'share-msg',role:'status',text:'Przygotowuję kartę…'});
+  var bShare=navigator.share?h('button',{class:'btn play',type:'button',text:'Udostępnij…',onclick:function(){
+    var d=file&&navigator.canShare&&navigator.canShare({files:[file]})?{files:[file],title:it.title,text:text+'\n'+link}:{title:it.title,text:text,url:link};
+    navigator.share(d).catch(function(){})}}):null;
+  var bSave=h('a',{class:'btn ghost',text:'Pobierz obrazek',download:'magic-cafe-'+it.id.replace(/[^a-z0-9]+/gi,'-')+'.png',href:'#','aria-disabled':'true'});
+  var bCopy=h('button',{class:'btn ghost',type:'button',text:own?'Kopiuj przepis':'Kopiuj link',onclick:function(){
+    var t=own?text:link;function ok(){bCopy.textContent='Skopiowano';setTimeout(function(){bCopy.textContent=own?'Kopiuj przepis':'Kopiuj link'},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(function(){msg.textContent=t});else msg.textContent=t}});
+  var bWa=h('a',{class:'btn ghost',href:'https://wa.me/?text='+encodeURIComponent(text+'\n'+link),target:'_blank',rel:'noopener',text:'WhatsApp'});
+  sheet=h('div',{class:'share-sheet',onclick:function(ev){if(ev.target===sheet)closeShare()}},
+    h('div',{class:'share-box',role:'group','aria-label':'Udostępnij napój'},
+      h('span',{class:'cap',text:'Udostępnij kasetę'}),h('h2',{text:it.title}),img,msg,
+      h('div',{class:'share-btns'},bShare,bSave,bCopy,bWa),
+      h('p',{class:'share-hint',text:own?'To Twój własny przepis. Jest zapisany tylko u Ciebie, więc znajomy dostanie obrazek i listę składników.':'Link otwiera Magic Cafe od razu na tym napoju. Obrazek możesz wrzucić na relację albo wysłać w wiadomości.'}),
+      h('button',{class:'btn dark',type:'button',text:'Wróć do kasety',onclick:closeShare})));
+  dlg.append(sheet);
+  makeCard(it).then(function(bl){
+    if(!sheet||!bl){if(sheet)msg.textContent='Nie udało się przygotować obrazka. Link działa normalnie.';return}
+    cardUrl=URL.createObjectURL(bl);img.src=cardUrl;bSave.href=cardUrl;bSave.removeAttribute('aria-disabled');msg.textContent='';
+    try{file=new File([bl],'magic-cafe-'+it.id.replace(/[^a-z0-9]+/gi,'-')+'.png',{type:'image/png'})}catch(e){file=null}
+  }).catch(function(){if(sheet)msg.textContent='Nie udało się przygotować obrazka. Link działa normalnie.'});
+}
+function findItem(id){var arr=catalog(),i;for(i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
+$('#case-share').addEventListener('click',function(){if(cur)openShare(cur)});
+dlg.addEventListener('close',closeShare);
+window.MC_SHARE=function(id){var it=findItem(id);if(!it)return;openCase(it);openShare(it)};
+function openLink(id){var it=id&&findItem(id);if(!it)return false;show('store',true);openCase(it);return true}
+window.addEventListener('hashchange',function(){var m=/^#kaseta=(.+)$/.exec(location.hash||'');if(!m)return;var id='';try{id=decodeURIComponent(m[1])}catch(e){}
+  if(openLink(id)){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}});
 
 /* własne zdjęcie okładki: w Claude trafia do magazynu plików aplikacji, poza Claude zostaje w przeglądarce */
 function note(t){var m=$('#case-back .msg');if(m)m.textContent=t}
@@ -4655,6 +4810,7 @@ Array.prototype.forEach.call(D.querySelectorAll('#suite-seg button'),function(b)
 window.MC_SHOW=show;
 var first=null;try{first=localStorage.getItem(LS+'-app')}catch(e){}
 show(first||'store',true);
+if(M.link){if(openLink(M.link)){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}M.link=''}
 initRemote();
 })();
 </script>
